@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote &amp; Top Voters &bull; LycheeMC Network</title>
+  <meta name="description" content="Vote daily on all 5 sites for LycheeMC (play.lycheemc.fun) to earn Vote Keys, XP Boosts, and climb Top Voters.">
+  <link rel="icon" type="image/png" href="assets/branding/logo-badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <main id="appRoot">
+    <div class="container">
+      <a href="index.html" class="page-back-link">&larr; Back to Hub</a>
+
+      <div class="vote-hero-header">
+        <div class="pill-badge pill-yellow">&#9733; FREE &bull; 30 SECONDS &bull; DAILY RESET</div>
+        <h1 class="vote-rainbow-title">
+          VOTE FOR
+          <span style="color:#FF2E5B;">L</span><span style="color:#FF9F43;">Y</span><span style="color:#EAB308;">C</span><span style="color:#22C55E;">H</span><span style="color:#06B6D4;">E</span><span style="color:#EC4899;">E</span><span style="color:#8B5CF6;">M</span><span style="color:#FF2E5B;">C</span>
+        </h1>
+        <p class="section-subtext">Each vote grows the LycheeMC community and earns you sweet in-game rewards!</p>
+
+        <div class="vote-rewards-row">
+          <span class="pill-badge pill-yellow">Vote Keys</span>
+          <span class="pill-badge pill-mint">XP Boost</span>
+          <span class="pill-badge pill-cyan">Coin Drop</span>
+          <span class="pill-badge pill-pink">Daily Bonus</span>
+        </div>
+      </div>
+
+      <div class="daily-voting-banner">
+        <div>
+          <div class="pill-badge pill-red" style="margin-bottom:6px;">DAILY VOTING</div>
+          <div style="font-weight:900; font-size:17px;">Vote on all 5 sites every 24h for max rewards!</div>
+        </div>
+        <form id="voterIgnForm" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" class="neo-input" id="voterIgnInput" placeholder="Enter your IGN to track votes..." style="width:230px;">
+          <button type="submit" class="neo-btn neo-btn-plum">Set IGN</button>
+        </form>
+      </div>
+
+      <div class="vote-layout-grid">
+        <div class="top-voters-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div class="pill-badge pill-yellow">MONTHLY LEADERS</div>
+              <h2 style="font-size:24px; font-weight:900; text-transform:uppercase; margin-top:8px;">TOP VOTERS</h2>
+            </div>
+            <a href="leaderboard.html" class="neo-btn neo-btn-white" style="padding:7px 12px; font-size:11.5px;">Full Board</a>
+          </div>
+          <p style="font-size:13px; color:var(--ink-soft); font-weight:600; margin-top:6px;">
+            Click a player to inspect their profile. Votes you cast with your IGN update live!
+          </p>
+          <div id="topVotersList" style="margin-top:12px;"></div>
+        </div>
+
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <h2 style="font-size:22px; font-weight:900; text-transform:uppercase;">Voting Links &bull; LycheeMC</h2>
+            <span class="pill-badge pill-mint">5 Active Sites</span>
+          </div>
+          <div class="vote-sites-grid" id="voteSitesGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="playModalMount"></div>
+  <div id="siteFooterMount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/stats-data.js"></script>
+  <script src="js/vote.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Profile &bull; LycheeMC Network</title>
+  <link rel="icon" type="image/png" href="assets/branding/logo-badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <main id="appRoot">
+    <div class="container" id="profileMount"></div>
+  </main>
+
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-card wide">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+        <div>
+          <div class="pill-badge pill-pink">PLAYER VERSUS</div>
+          <h2 id="compareModalTitle" style="font-size:26px; font-weight:900; text-transform:uppercase; margin-top:6px;">Battle Card</h2>
+        </div>
+        <button type="button" class="neo-btn neo-btn-white" id="closeCompareBtn">Close Compare</button>
+      </div>
+      <div id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <div id="playModalMount"></div>
+  <div id="siteFooterMount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/stats-data.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

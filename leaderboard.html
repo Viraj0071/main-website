@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboards &bull; LycheeMC Network</title>
+  <meta name="description" content="LycheeMC Season 3 Leaderboards, Network Analytics, and Wall of Legends.">
+  <link rel="icon" type="image/png" href="assets/branding/logo-badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <main id="appRoot">
+    <div class="container">
+      <a href="index.html" class="page-back-link">&larr; Back to Hub</a>
+
+      <div class="lookup-bar">
+        <div>
+          <div class="pill-badge pill-plum">LOOK UP A PLAYER</div>
+          <p style="font-size:13.5px; font-weight:700; color:var(--ink-soft); margin-top:6px;">Jump straight to any player's stats card &amp; versus compare</p>
+        </div>
+        <form class="lookup-form" id="lookupPlayerForm">
+          <input type="text" class="neo-input" id="lookupIgnInput" placeholder="Search player IGN (e.g. SYUKA1x)..." required>
+          <button type="submit" class="neo-btn neo-btn-red">Search &rarr;</button>
+        </form>
+      </div>
+
+      <section class="network-stats-panel">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <div class="pill-badge pill-pink">LIVE ANALYTICS</div>
+            <h2 class="arcade-title-dark" style="font-size:28px; margin-top:8px;">NETWORK OVER TIME</h2>
+          </div>
+          <span class="pill-badge pill-white" id="lbSourceBadge" style="background:#FFFFFF;">Season 3 Roster</span>
+        </div>
+
+        <div class="metrics-grid-9" id="networkMetricsGrid"></div>
+
+        <div class="metric-summary-banner">
+          <div>
+            <div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">SELECTED METRIC SUMMARY</div>
+            <div id="selectedMetricSummary" style="font-size:19px; font-weight:900;">--</div>
+          </div>
+          <div class="metric-mini-bars" aria-hidden="true">
+            <div class="metric-mini-bar" style="height:42%;"></div>
+            <div class="metric-mini-bar" style="height:65%;"></div>
+            <div class="metric-mini-bar" style="height:58%;"></div>
+            <div class="metric-mini-bar" style="height:76%;"></div>
+            <div class="metric-mini-bar" style="height:84%;"></div>
+            <div class="metric-mini-bar" style="height:92%;"></div>
+            <div class="metric-mini-bar" style="height:100%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header-center">
+          <div class="pill-badge pill-yellow">THE ARCHIVES OF LYCHEE</div>
+          <h1 class="arcade-title" style="font-size:clamp(34px, 5vw, 54px); margin-top:12px;">WALL OF LEGENDS</h1>
+          <p class="section-subtext">Every legend has a beginning. Here is where the top players of LycheeMC are celebrated.</p>
+        </div>
+
+        <div class="podium-grid" id="podiumGrid"></div>
+
+        <div class="lb-controls-bar">
+          <div class="lb-tabs">
+            <button type="button" class="lb-tab active" data-lbtab="score">Legends</button>
+            <button type="button" class="lb-tab" data-lbtab="money">Richest</button>
+            <button type="button" class="lb-tab" data-lbtab="kills">Power</button>
+            <button type="button" class="lb-tab" data-lbtab="playtimeMinutes">Playtime</button>
+            <button type="button" class="lb-tab" data-lbtab="votes_total">Top Voters</button>
+          </div>
+
+          <div class="lb-tools">
+            <input type="search" class="neo-input" id="lbSearchInput" placeholder="Filter table (Ctrl+K)..." style="width:210px;">
+            <button type="button" class="neo-btn neo-btn-white" id="filtersToggleBtn">Filters &#9662;</button>
+          </div>
+
+          <div class="filters-popover" id="filtersPopover">
+            <div style="font-weight:900; font-size:15px; margin-bottom:6px;">Leaderboard Filters</div>
+            <label class="filter-toggle-row" style="cursor:pointer;">
+              <div>
+                <div style="font-weight:800; font-size:13px;">Show Farming Columns</div>
+                <div style="font-size:11.5px; color:var(--ink-muted);">Display crop wins &amp; points in table</div>
+              </div>
+              <input type="checkbox" id="toggleFarmingCheck" style="width:18px; height:18px;">
+            </label>
+            <label class="filter-toggle-row" style="cursor:pointer;">
+              <div>
+                <div style="font-weight:800; font-size:13px;">Online Players Only</div>
+                <div style="font-size:11.5px; color:var(--ink-muted);">Filter currently active players</div>
+              </div>
+              <input type="checkbox" id="toggleOnlineCheck" style="width:18px; height:18px;">
+            </label>
+            <div style="font-size:11px; font-weight:900; letter-spacing:.08em; margin-top:12px; color:var(--ink-muted);">SORT CRITERIA PRESETS</div>
+            <div class="filter-pills-wrap">
+              <button type="button" class="filter-preset-pill" data-preset="farming_wins">Crop Contest Wins</button>
+              <button type="button" class="filter-preset-pill" data-preset="farming_points">Crop Contest Points</button>
+              <button type="button" class="filter-preset-pill" data-preset="newest">Recently Joined Legends</button>
+              <button type="button" class="filter-preset-pill" data-preset="player_level">Highest Veteran Level</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lb-row" id="lbHeaderRow" style="background:var(--surface-blush); cursor:default; font-size:11.5px; font-weight:900; letter-spacing:.08em; text-transform:uppercase;"></div>
+        <div class="lb-table-list" id="lbTableList" style="margin-top:8px;"></div>
+
+        <div class="lb-pagination">
+          <button type="button" class="neo-btn neo-btn-white" id="lbPrevBtn">&larr; Previous</button>
+          <div style="font-weight:900; font-size:14px;" id="lbPageInfo">Page 1 of 1</div>
+          <button type="button" class="neo-btn neo-btn-white" id="lbNextBtn">Next &rarr;</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="playModalMount"></div>
+  <div id="siteFooterMount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/stats-data.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>

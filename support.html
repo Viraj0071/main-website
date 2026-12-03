@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Hub &bull; LycheeMC Network</title>
+  <link rel="icon" type="image/png" href="assets/branding/logo-badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <main id="appRoot">
+    <div class="container" style="max-width:920px;">
+      <a href="index.html" class="page-back-link">&larr; Back to Hub</a>
+
+      <div class="section-header-center">
+        <div class="pill-badge pill-mint">SUPPORT HUB</div>
+        <h1 class="arcade-title" style="font-size:clamp(34px, 6vw, 56px); margin-top:12px;">GET IN TOUCH</h1>
+        <p class="section-subtext">Staff support, ban appeals, bug reports, or store inquiries &mdash; we're listening.</p>
+      </div>
+
+      <div class="support-quick-grid">
+        <a href="https://discord.gg/tW4gKD4Brv" target="_blank" rel="noopener noreferrer" class="neo-card" style="padding:22px; display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface-blush);">
+          <div>
+            <div class="pill-badge pill-red" style="margin-bottom:8px;">FASTEST RESPONSE</div>
+            <h2 style="font-size:20px; font-weight:900;">Discord Support Ticket</h2>
+            <p style="font-size:13.5px; color:var(--ink-soft); font-weight:600; margin-top:3px;">Open a ticket in discord.gg/tW4gKD4Brv</p>
+          </div>
+          <span class="neo-btn neo-btn-white">Join &rarr;</span>
+        </a>
+
+        <div class="neo-card" id="supportCopyCard" role="button" tabindex="0" style="padding:22px; display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface-lemon); cursor:pointer;">
+          <div>
+            <div class="pill-badge pill-yellow" style="margin-bottom:8px;">SERVER DETAILS</div>
+            <h2 style="font-size:20px; font-weight:900;">play.lycheemc.fun</h2>
+            <p style="font-size:13.5px; color:var(--ink-soft); font-weight:600; margin-top:3px;">Port 20006 &bull; Click to copy connection details</p>
+          </div>
+          <span class="neo-btn neo-btn-white">Copy</span>
+        </div>
+      </div>
+
+      <div class="support-form-card">
+        <h2 style="font-size:24px; font-weight:900; text-transform:uppercase; margin-bottom:16px;">Send a Support Request</h2>
+        <form id="supportForm">
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="supIgn">Minecraft Username</label>
+              <input type="text" id="supIgn" class="neo-input" placeholder="Steve" required>
+            </div>
+            <div>
+              <label class="field-label" for="supDiscord">Discord Username</label>
+              <input type="text" id="supDiscord" class="neo-input" placeholder="@username" required>
+            </div>
+            <div>
+              <label class="field-label" for="supEmail">Email Address</label>
+              <input type="email" id="supEmail" class="neo-input" placeholder="steve@example.com" required>
+            </div>
+            <div>
+              <label class="field-label" for="supSubject">Subject</label>
+              <select id="supSubject" class="neo-input">
+                <option value="Ban Appeal">Ban Appeal</option>
+                <option value="Bug Report">Bug Report</option>
+                <option value="Store Inquiry">Store Inquiry</option>
+                <option value="Apply for Staff">Apply for Staff</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <label class="field-label" for="supMessage">Your Message</label>
+            <textarea id="supMessage" class="neo-input" rows="4" placeholder="Explain your inquiry in detail..." required></textarea>
+          </div>
+
+          <div class="captcha-box" style="justify-content:space-between;">
+            <label for="supConfirm" style="display:flex; align-items:center; gap:12px; cursor:pointer; font-weight:800; font-size:14px;">
+              <input type="checkbox" id="supConfirm" required style="width:20px; height:20px; accent-color:var(--lychee-red); cursor:pointer;">
+              <span>I confirm my Minecraft IGN, inquiry details, and adherence to LycheeMC server rules.</span>
+            </label>
+          </div>
+
+          <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <button type="submit" class="neo-btn neo-btn-red" id="supSubmitBtn">Send Message &rarr;</button>
+            <span id="supStatusMsg" style="font-size:13.5px; font-weight:800;"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="playModalMount"></div>
+  <div id="siteFooterMount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/support.js"></script>
+</body>
+</html>

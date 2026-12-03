@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LycheeMC &bull; Official Minecraft 1.21+ Survival Network</title>
+  <meta name="description" content="Join LycheeMC Season 3! Play at play.lycheemc.fun (Port 20006) on Minecraft 1.21+. Live MC & Discord player counts, leaderboards, voting, rules, and support.">
+  <link rel="icon" type="image/png" href="assets/branding/logo-badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <main id="appRoot">
+    <div class="container">
+      <!-- 1. HERO SECTION -->
+      <section class="hero-card dot-pattern-blush">
+        <div class="hero-decor-blob one"></div>
+        <div class="hero-decor-blob two"></div>
+
+        <div class="live-stats-pill" title="Live Server & Discord Status">
+          <span class="live-tag"><span class="pulse-dot green"></span> LIVE</span>
+          <span><strong id="heroMcCount">...</strong> PLAYERS ONLINE</span>
+          <span class="live-sep">|</span>
+          <span><strong id="heroDcOnline">...</strong> DISCORD ACTIVE</span>
+          <span class="live-sep">|</span>
+          <span><strong id="heroDcTotal">...</strong> DISCORD MEMBERS</span>
+        </div>
+
+        <div class="hero-mascot-wrap">
+          <div class="hero-mascot-ring"></div>
+          <img src="assets/branding/logo.png" alt="LycheeMC 1.21+ Mascot Logo" class="hero-mascot-img">
+        </div>
+
+        <div class="pill-badge pill-plum" id="heroBadgeTag">SEASON 3 BEGINS &bull; JAVA 1.21+</div>
+
+        <h1 class="hero-headline">
+          THE SWEETEST <span class="accent-word">LYCHEE</span> SURVIVAL.
+        </h1>
+        <p class="hero-divider-sub">PURE BLOCKS &bull; PORT 20006 &bull; NO LIMITS</p>
+
+        <div class="hero-action-grid">
+          <div class="ip-action-card" id="heroCopyIpCard" role="button" tabindex="0" title="Click to copy play.lycheemc.fun">
+            <div style="min-width:0;">
+              <div class="ip-meta-row">
+                <span class="pulse-dot green"></span>
+                <span id="heroIpMeta">SERVER IP &bull; CHECKING...</span>
+              </div>
+              <div class="ip-address-text">PLAY.LYCHEEMC.FUN</div>
+              <div class="ip-port-row">
+                <span class="port-chip">PORT: 20006</span>
+                <div class="online-avatars-strip" id="heroOnlineAvatars">
+                  <span class="avatar-more-pill">Ready to join</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="copy-square-btn" id="heroCopyBtn" aria-label="Copy Server IP">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <button type="button" class="play-action-card dot-pattern-red" id="heroPlayBtn">
+            <div>
+              <div class="play-title">PLAY</div>
+              <div class="play-version-sub">VERSION 1.21+ &bull; PORT 20006</div>
+            </div>
+            <div class="play-circle-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. OFFICIAL TRAILER ("SOON") + 3 FEATURE CARDS -->
+      <section class="section-block">
+        <div class="section-header-center">
+          <div class="pill-badge pill-pink">CINEMATIC EXPERIENCE</div>
+          <h2 class="arcade-title">OFFICIAL TRAILER</h2>
+        </div>
+
+        <div class="trailer-soon-card">
+          <div class="soon-badge-big">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            <span>SEASON 3 PREMIERE</span>
+          </div>
+          <div class="arcade-title soon-display">SOON</div>
+          <p class="soon-desc">
+            No trailer yet &mdash; our Season 3 showcase trailer is being crafted! Hop onto <strong>play.lycheemc.fun</strong> (Port <strong>20006</strong>) or join Discord to catch the drop first.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; position:relative; z-index:2;">
+            <a href="https://discord.gg/tW4gKD4Brv" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-yellow">
+              Notify Me on Discord &rarr;
+            </a>
+            <button type="button" class="neo-btn neo-btn-white" id="soonPlayModalBtn">How to Join</button>
+          </div>
+        </div>
+
+        <div class="features-grid-3" id="homeFeaturesGrid"></div>
+      </section>
+
+      <!-- 3. SERVER GALLERY -->
+      <section class="section-block">
+        <div class="section-header-center">
+          <div class="pill-badge pill-yellow">SNAPSHOTS</div>
+          <h2 class="arcade-title">SERVER GALLERY</h2>
+          <p class="section-subtext">Glimpses of the Adventure</p>
+        </div>
+
+        <div class="gallery-frame">
+          <img src="assets/gallery/crate-plaza.jpg" alt="Lychee Crate Plaza" class="gallery-slide-img" id="gallerySlideImg">
+          <button type="button" class="gallery-nav-arrow prev" id="galleryPrevBtn" aria-label="Previous slide">&larr;</button>
+          <button type="button" class="gallery-nav-arrow next" id="galleryNextBtn" aria-label="Next slide">&rarr;</button>
+
+          <div class="gallery-overlay-bar">
+            <div class="gallery-meta">
+              <button type="button" class="neo-btn neo-btn-yellow" id="galleryDetailBtn">View details</button>
+              <div class="gallery-slide-title" id="gallerySlideTitle">Lychee Crate Plaza</div>
+            </div>
+            <div class="gallery-controls">
+              <div class="gallery-dots" id="galleryDots"></div>
+              <button type="button" class="neo-btn neo-btn-white" id="ambientToggleBtn">Ambient</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. THE LEGENDS (TOP 5) -->
+      <section class="section-block">
+        <div class="section-header-split">
+          <div>
+            <div class="pill-badge pill-mint">THE ELITE FEW</div>
+            <h2 class="arcade-title">THE LEGENDS</h2>
+            <p class="section-subtext">Season 3 top performers &bull; Live online status synced every 30s</p>
+          </div>
+          <a href="leaderboard.html" class="neo-btn neo-btn-red">See All Legends &rarr;</a>
+        </div>
+        <div class="legends-grid-5" id="homeLegendsGrid"></div>
+      </section>
+
+      <!-- 5. FAQ SECTION -->
+      <section class="section-block">
+        <div class="section-header-center">
+          <div class="pill-badge pill-cyan">GOT QUESTIONS?</div>
+          <h2 class="arcade-title">FREQUENTLY ASKED QUESTIONS</h2>
+          <p class="section-subtext">Everything you need to know to start your adventure.</p>
+        </div>
+
+        <div class="faq-list" id="homeFaqList"></div>
+
+        <div class="faq-help-box">
+          <div>
+            <strong style="font-size:17px;">Still confused?</strong>
+            <p style="font-size:14px; color:var(--ink-soft); font-weight:600;">Reach out to our friendly support team on Discord anytime.</p>
+          </div>
+          <a href="https://discord.gg/tW4gKD4Brv" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-red">
+            Join Discord Help &rarr;
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. JOIN THE COMMUNITY -->
+      <section class="section-block">
+        <div class="discord-community-card">
+          <div>
+            <div class="pill-badge pill-pink" style="margin-bottom:12px;">JOIN THE COMMUNITY</div>
+            <h2 class="arcade-title-dark" style="font-size:clamp(30px, 4.5vw, 44px);">GET INVOLVED ON DISCORD</h2>
+            <p style="margin-top:12px; color:var(--ink-soft); font-weight:600; font-size:15.5px; max-width:500px;">
+              Join our growing <strong id="dcGuildName">LycheeMC</strong> community for daily events, KeyAll drops, server announcements, and player trades. Your adventure starts here!
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+              <a href="https://discord.gg/tW4gKD4Brv" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-red">Join Discord &rarr;</a>
+              <a href="vote.html" class="neo-btn neo-btn-white">Vote for Rewards</a>
+            </div>
+          </div>
+
+          <div class="discord-status-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img id="dcGuildIcon" src="assets/branding/logo-badge.png" alt="Discord Server Icon" style="width:42px; height:42px; border-radius:12px; border:2.5px solid var(--ink);">
+                <div>
+                  <div style="font-weight:900; font-size:15px;">Live Community Status</div>
+                  <div style="font-size:12px; font-weight:700; color:var(--ink-muted);">discord.gg/tW4gKD4Brv</div>
+                </div>
+              </div>
+              <span class="pulse-dot green"></span>
+            </div>
+
+            <div class="discord-metric-row online">
+              <span style="font-weight:800; font-size:13.5px;">Online Members</span>
+              <strong id="dcWidgetOnline" style="font-size:20px; font-weight:900;">...</strong>
+            </div>
+            <div class="discord-metric-row total">
+              <span style="font-weight:800; font-size:13.5px;">Total Community Members</span>
+              <strong id="dcWidgetTotal" style="font-size:20px; font-weight:900;">...</strong>
+            </div>
+
+            <div class="community-avatars-row">
+              <div class="avatar-stack">
+                <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=lychee1&backgroundColor=ffffff" alt="Member">
+                <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=lychee2&backgroundColor=ffffff" alt="Member">
+                <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=lychee3&backgroundColor=ffffff" alt="Member">
+              </div>
+              <span id="dcExtraCount" style="font-size:12.5px; font-weight:800; color:var(--ink-soft);">community players</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Gallery Details Modal -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal-card wide" style="border-top:10px solid var(--candy-yellow);">
+      <button type="button" class="modal-close-btn" data-close-modal="galleryModal" aria-label="Close gallery details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="gallery-modal-grid">
+        <img id="galleryModalImg" src="" alt="" style="width:100%; border-radius:var(--r-lg); border:var(--border); aspect-ratio:16/10; object-fit:cover;">
+        <div>
+          <div class="pill-badge pill-yellow" style="margin-bottom:10px;">LYCHEEMC GALLERY</div>
+          <h3 id="galleryModalTitle" style="font-size:26px; font-weight:900; text-transform:uppercase; line-height:1.1;"></h3>
+          <p id="galleryModalDesc" style="margin-top:12px; color:var(--ink-soft); font-weight:600; font-size:15px;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="playModalMount"></div>
+  <div id="siteFooterMount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/stats-data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
