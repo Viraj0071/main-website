@@ -6,7 +6,7 @@
   const STATS = window.LYCHEEMC_STATS;
 
   const state = {
-    selectedMetricKey: 'money',
+    selectedMetricKey: 'players',
     tab: 'score',
     page: 1,
     perPage: 10,
@@ -25,16 +25,17 @@
       list = list.filter(p => p.username.toLowerCase().includes(q));
     }
 
+    const numDesc = (a, b, field) => (b[field] ?? -1) - (a[field] ?? -1) || (b.score || 0) - (a.score || 0);
     const sortMap = {
-      score: (a, b) => b.score - a.score,
-      money: (a, b) => b.money - a.money,
-      kills: (a, b) => b.kills - a.kills,
-      playtimeMinutes: (a, b) => b.playtime_minutes - a.playtime_minutes,
-      votes_total: (a, b) => (b.votes_total || 0) - (a.votes_total || 0),
-      farming_wins: (a, b) => (b.farming_wins || 0) - (a.farming_wins || 0),
-      farming_points: (a, b) => (b.farming_points || 0) - (a.farming_points || 0),
-      player_level: (a, b) => (b.player_level || 0) - (a.player_level || 0),
-      newest: (a, b) => b.first_join.localeCompare(a.first_join)
+      score: (a, b) => (b.score || 0) - (a.score || 0),
+      money: (a, b) => numDesc(a, b, 'money'),
+      kills: (a, b) => numDesc(a, b, 'kills'),
+      playtimeMinutes: (a, b) => numDesc(a, b, 'playtime_minutes'),
+      votes_total: (a, b) => (b.votes_total || 0) - (a.votes_total || 0) || (b.score || 0) - (a.score || 0),
+      farming_wins: (a, b) => numDesc(a, b, 'farming_wins'),
+      farming_points: (a, b) => numDesc(a, b, 'farming_points'),
+      player_level: (a, b) => numDesc(a, b, 'player_level'),
+      newest: (a, b) => String(b.first_join || '').localeCompare(String(a.first_join || ''))
     };
     list.sort(sortMap[state.preset || state.tab] || sortMap.score);
     return list;
@@ -45,7 +46,7 @@
     const summaryEl = document.getElementById('selectedMetricSummary');
     const sourceEl = document.getElementById('lbSourceBadge');
     if (sourceEl) {
-      sourceEl.textContent = STATS.statsState.source === 'live-api' ? 'Synced with Live API' : 'Season 3 Roster + Live MC/Discord';
+      sourceEl.textContent = STATS.statsState.hasLeaderboardApi ? 'Synced with Live Stats API' : 'Live Server Feed (No Fake Stats)';
     }
     const metrics = STATS.getNetworkSummaryMetrics();
     const active = metrics.find(m => m.key === state.selectedMetricKey) || metrics[0];
@@ -73,29 +74,36 @@
   function renderPodium() {
     const podiumEl = document.getElementById('podiumGrid');
     if (!podiumEl) return;
-    const top = [...STATS.statsState.players].sort((a, b) => b.score - a.score);
+    const top = [...STATS.statsState.players].sort((a, b) => (b.score || 0) - (a.score || 0));
     const [p1, p2, p3] = top;
-    if (!p1 || !p2 || !p3) return;
-    podiumEl.innerHTML = `
-      <a href="${STATS.profileHref(p2.username)}" class="podium-card second">
-        <div class="pill-badge pill-white" style="background:#E2E8F0; margin-bottom:10px;">#2 RUNNER UP</div>
-        ${STATS.safeHelmImg(p2.username, p2.username, 'legend-avatar')}
-        <div style="font-weight:900; font-size:19px;">${SHARED.esc(p2.username)}</div>
-        <div style="font-size:13px; font-weight:800; color:var(--ink-soft); margin-top:4px;">${STATS.formatCompact(p2.score)} Score &bull; Lvl ${p2.player_level}</div>
-      </a>
-      <a href="${STATS.profileHref(p1.username)}" class="podium-card first">
-        <div class="pill-badge pill-yellow" style="margin-bottom:10px;">&#128081; #1 CHAMPION</div>
-        ${STATS.safeHelmImg(p1.username, p1.username, 'legend-avatar')}
-        <div style="font-weight:900; font-size:22px;">${SHARED.esc(p1.username)}</div>
-        <div style="font-size:14px; font-weight:800; color:var(--lychee-berry); margin-top:4px;">${STATS.formatCompact(p1.score)} Score &bull; Lvl ${p1.player_level}</div>
-      </a>
-      <a href="${STATS.profileHref(p3.username)}" class="podium-card third">
-        <div class="pill-badge pill-white" style="background:#FDBA74; margin-bottom:10px;">#3 PODIUM</div>
-        ${STATS.safeHelmImg(p3.username, p3.username, 'legend-avatar')}
-        <div style="font-weight:900; font-size:19px;">${SHARED.esc(p3.username)}</div>
-        <div style="font-size:13px; font-weight:800; color:var(--ink-soft); margin-top:4px;">${STATS.formatCompact(p3.score)} Score &bull; Lvl ${p3.player_level}</div>
-      </a>
-    `;
+    if (!p1) {
+      podiumEl.innerHTML = `
+        <div class="neo-card" style="grid-column:1 / -1; padding:28px 22px; text-align:center; background:#FFFFFF;">
+          <div class="pill-badge pill-pink" style="margin-bottom:8px;">ZERO FAKE STATS</div>
+          <div style="font-size:20px; font-weight:900; text-transform:uppercase;">Podium Waiting for Live Players</div>
+          <p style="font-size:14px; font-weight:600; color:var(--ink-soft); margin-top:6px;">
+            Only real players online on <strong>play.lycheemc.fun</strong>, live voters, or players synced from your Paper stats endpoint appear here.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    const cardHtml = (p, placeClass, badgeClass, badgeLabel) => `
+      <a href="${STATS.profileHref(p.username)}" class="podium-card ${placeClass}">
+        <div class="pill-badge ${badgeClass}" style="margin-bottom:10px;">${badgeLabel}</div>
+        ${STATS.safeHelmImg(p.username, p.username, 'legend-avatar')}
+        <div style="font-weight:900; font-size:${placeClass === 'first' ? '22px' : '19px'};">${SHARED.esc(p.username)}</div>
+        <div style="font-size:13px; font-weight:800; color:${placeClass === 'first' ? 'var(--lychee-berry)' : 'var(--ink-soft)'}; margin-top:4px;">
+          ${p.hasPluginStats ? `${STATS.formatCompact(p.score)} Score &bull; Lvl ${p.player_level ?? '—'}` : `${p.is_online ? 'ONLINE NOW' : SHARED.esc(p.server_rank)} &bull; ${SHARED.formatInt(p.votes_total || 0)} Votes`}
+        </div>
+      </a>`;
+
+    podiumEl.innerHTML = [
+      p2 ? cardHtml(p2, 'second', 'pill-white', '#2 RUNNER UP') : '',
+      cardHtml(p1, 'first', 'pill-yellow', '&#128081; #1 CHAMPION'),
+      p3 ? cardHtml(p3, 'third', 'pill-white', '#3 PODIUM') : ''
+    ].join('');
   }
 
   function renderTable() {
@@ -107,11 +115,11 @@
 
     const labelMap = { score: 'Score', money: 'Net Worth', kills: 'Kills', playtimeMinutes: 'Playtime', votes_total: 'Votes' };
     const primaryVal = p => {
-      if (state.tab === 'money') return STATS.formatCurrency(p.money);
-      if (state.tab === 'kills') return SHARED.formatInt(p.kills);
-      if (state.tab === 'playtimeMinutes') return STATS.formatPlaytime(p.playtime_minutes);
-      if (state.tab === 'votes_total') return `${SHARED.formatInt(p.votes_total)} votes`;
-      return SHARED.formatInt(p.score);
+      if (state.tab === 'money') return STATS.fmtCurrencyOrDash(p.money);
+      if (state.tab === 'kills') return STATS.fmtIntOrDash(p.kills);
+      if (state.tab === 'playtimeMinutes') return STATS.fmtPlaytimeOrDash(p.playtime_minutes);
+      if (state.tab === 'votes_total') return `${SHARED.formatInt(p.votes_total || 0)} votes`;
+      return p.hasPluginStats ? SHARED.formatInt(p.score) : (p.is_online ? 'ONLINE' : `${SHARED.formatInt(p.votes_total || 0)} votes`);
     };
 
     const headEl = document.getElementById('lbHeaderRow');
@@ -142,17 +150,17 @@
                       <span style="overflow:hidden; text-overflow:ellipsis;">${SHARED.esc(p.username)}</span>
                       ${p.is_online ? '<span class="pulse-dot green" title="Online now"></span>' : ''}
                     </div>
-                    <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted);">${SHARED.esc(p.server_rank)} &bull; Lvl ${p.player_level}</div>
+                    <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted);">${SHARED.esc(p.server_rank)}${STATS.hasStat(p.player_level) ? ` &bull; Lvl ${p.player_level}` : ''}</div>
                   </div>
                 </div>
                 <div style="font-weight:900; color:var(--lychee-berry);">${SHARED.esc(primaryVal(p))}</div>
-                <div class="lb-col-hide-sm" style="font-weight:700;">${STATS.formatCurrency(p.money)}</div>
-                <div class="lb-col-hide-sm" style="font-weight:700;">${SHARED.formatInt(p.kills)}</div>
-                <div class="lb-col-hide-sm" style="font-weight:700;">${STATS.formatPlaytime(p.playtime_minutes)}</div>
-                ${state.showFarming ? `<div class="lb-col-hide-sm" style="font-weight:700;">${SHARED.formatInt(p.farming_wins)}</div><div class="lb-col-hide-sm" style="font-weight:700;">${SHARED.formatInt(p.farming_points)}</div>` : ''}
+                <div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtCurrencyOrDash(p.money)}</div>
+                <div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtIntOrDash(p.kills)}</div>
+                <div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtPlaytimeOrDash(p.playtime_minutes)}</div>
+                ${state.showFarming ? `<div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtIntOrDash(p.farming_wins)}</div><div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtIntOrDash(p.farming_points)}</div>` : ''}
               </a>`)
             .join('')
-        : `<div class="neo-card" style="padding:28px; text-align:center; font-weight:800;">No players matched the current filter. ${state.onlineOnly ? 'Turn off "Online Players Only" to view the full Season 3 roster.' : ''}</div>`;
+        : `<div class="neo-card" style="padding:28px; text-align:center; font-weight:800;">No live players recorded yet. No fake or placeholder stats are displayed — connect a Minecraft stats API in js/config.js, vote on Vote page, or join play.lycheemc.fun!</div>`;
     }
 
     document.getElementById('lbPageInfo').textContent = `Page ${state.page} of ${totalPages}`;

@@ -15,20 +15,25 @@
     const topEl = document.getElementById('topVotersList');
     if (topEl) {
       const topVoters = STATS.getTopVoters(5);
-      topEl.innerHTML = topVoters
-        .map((v, idx) => `
-          <a href="${STATS.profileHref(v.username)}" class="voter-row">
-            <div class="voter-left">
-              <span class="pill-badge ${idx === 0 ? 'pill-yellow' : 'pill-pink'}" style="padding:3px 9px;">#${idx + 1}</span>
-              ${STATS.safeHelmImg(v.username, v.username)}
-              <div>
-                <div style="font-weight:900; font-size:15px;">${SHARED.esc(v.username)}</div>
-                <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted);">${SHARED.esc(v.server_rank)}</div>
-              </div>
-            </div>
-            <div style="font-weight:900; color:var(--lychee-berry); white-space:nowrap;">${SHARED.formatInt(v.votes_total)} votes</div>
-          </a>`)
-        .join('');
+      topEl.innerHTML = topVoters.length
+        ? topVoters
+            .map((v, idx) => `
+              <a href="${STATS.profileHref(v.username)}" class="voter-row">
+                <div class="voter-left">
+                  <span class="pill-badge ${idx === 0 ? 'pill-yellow' : 'pill-pink'}" style="padding:3px 9px;">#${idx + 1}</span>
+                  ${STATS.safeHelmImg(v.username, v.username)}
+                  <div>
+                    <div style="font-weight:900; font-size:15px;">${SHARED.esc(v.username)}</div>
+                    <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted);">${SHARED.esc(v.server_rank)}</div>
+                  </div>
+                </div>
+                <div style="font-weight:900; color:var(--lychee-berry); white-space:nowrap;">${SHARED.formatInt(v.votes_total)} votes</div>
+              </a>`)
+            .join('')
+        : `<div class="neo-card" style="padding:20px; text-align:center; background:var(--surface-blush);">
+             <div class="pill-badge pill-yellow" style="margin-bottom:8px;">NO VOTES LOGGED YET</div>
+             <p style="font-size:13.5px; font-weight:700; color:var(--ink-soft);">Enter your Minecraft IGN on the left and click Vote on any site to claim #1 Voter!</p>
+           </div>`;
     }
 
     const sitesGrid = document.getElementById('voteSitesGrid');

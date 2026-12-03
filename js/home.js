@@ -73,6 +73,24 @@
     const grid = document.getElementById('homeLegendsGrid');
     if (!grid) return;
     const top5 = STATS.statsState.players.slice(0, 5);
+    if (!top5.length) {
+      grid.innerHTML = `
+        <div class="neo-card" style="grid-column:1 / -1; padding:32px 24px; text-align:center; background:#FFFFFF;">
+          <div class="pill-badge pill-mint" style="margin-bottom:10px;">ZERO FAKE STATS • LIVE DATA ONLY</div>
+          <h3 style="font-size:24px; font-weight:900; text-transform:uppercase;">No Ranked Players Recorded Yet</h3>
+          <p style="max-width:540px; margin:10px auto 20px; color:var(--ink-soft); font-weight:600; font-size:14.5px;">
+            Only real players online on <strong>${SHARED.esc(CFG.ip)}</strong>, live voters, or synced Paper stats appear here. Join the server or log your daily vote to claim the first spot!
+          </p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="neo-btn neo-btn-red" id="emptyLegendsPlayBtn">How to Join &rarr;</button>
+            <a href="${CFG.pages.vote}" class="neo-btn neo-btn-yellow">Vote for #1 Spot</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('emptyLegendsPlayBtn')?.addEventListener('click', SHARED.openPlayModal);
+      return;
+    }
+
     grid.innerHTML = top5
       .map((p, idx) => `
         <a href="${STATS.profileHref(p.username)}" class="legend-card ${idx === 0 ? 'rank-1' : ''}">
@@ -82,9 +100,13 @@
           ${STATS.safeHelmImg(p.username, p.username, 'legend-avatar')}
           <div class="legend-name">${SHARED.esc(p.username)}</div>
           <div class="legend-stats-mini">
-            <div class="legend-stat-pill"><span>Balance</span><span>${STATS.formatCurrency(p.money)}</span></div>
-            <div class="legend-stat-pill"><span>Kills</span><span>${SHARED.formatInt(p.kills)}</span></div>
-            <div class="legend-stat-pill"><span>Playtime</span><span>${STATS.formatPlaytime(p.playtime_minutes)}</span></div>
+            ${p.hasPluginStats
+              ? `<div class="legend-stat-pill"><span>Balance</span><span>${STATS.fmtCurrencyOrDash(p.money)}</span></div>
+                 <div class="legend-stat-pill"><span>Kills</span><span>${STATS.fmtIntOrDash(p.kills)}</span></div>
+                 <div class="legend-stat-pill"><span>Playtime</span><span>${STATS.fmtPlaytimeOrDash(p.playtime_minutes)}</span></div>`
+              : `<div class="legend-stat-pill"><span>Status</span><span>${p.is_online ? 'ONLINE NOW' : SHARED.esc(p.server_rank)}</span></div>
+                 <div class="legend-stat-pill"><span>Votes</span><span>${SHARED.formatInt(p.votes_total || 0)}</span></div>`
+            }
           </div>
           <div class="legend-details-link">Profile Details &rarr;</div>
         </a>`
@@ -108,7 +130,7 @@
     if (el('dcWidgetOnline')) el('dcWidgetOnline').textContent = dcOnDisplay;
     if (el('dcWidgetTotal')) el('dcWidgetTotal').textContent = dcTotDisplay;
     if (el('dcGuildName')) el('dcGuildName').textContent = dc.guildName || 'LycheeMC';
-    if (el('dcExtraCount')) el('dcExtraCount').textContent = `+${dc.total > 3 ? SHARED.formatInt(dc.total - 3) : '300+'} community players`;
+    if (el('dcExtraCount')) el('dcExtraCount').textContent = dc.total > 3 ? `+${SHARED.formatInt(dc.total - 3)} community members` : 'Live Discord community';
 
     const dcIcon = el('dcGuildIcon');
     if (dcIcon && dc.iconUrl) dcIcon.src = dc.iconUrl;

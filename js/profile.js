@@ -7,27 +7,54 @@
   const STATS = window.LYCHEEMC_STATS;
 
   const params = new URLSearchParams(window.location.search);
-  const currentIgn = (params.get('ign') || 'SYUKA1x').trim();
+  const requestedIgn = (params.get('ign') || '').trim();
 
   let compareTargetIgn = null;
   let compareSearch = '';
 
   function resolvePlayer() {
-    return STATS.getPlayerByIgn(currentIgn) || {
-      username: currentIgn,
-      money: 0, kills: 0, deaths: 0, mob_kills: 0, points: 0, server_rank: 'VISITOR',
-      playtime_minutes: 0, blocks_mined: 0, blocks_placed: 0, player_level: 1, votes_total: 0,
-      world: 'lychee_spawn', first_join: 'Not Ranked Yet', is_online: false, rank: '-'
+    const ign = requestedIgn || STATS.statsState.players[0]?.username || '';
+    if (!ign) return null;
+    return STATS.getPlayerByIgn(ign) || {
+      username: ign,
+      hasPluginStats: false,
+      money: null, kills: null, deaths: null, mob_kills: null, points: null, server_rank: 'MINECRAFT PLAYER',
+      playtime_minutes: null, blocks_mined: null, blocks_placed: null, player_level: null, votes_total: 0,
+      world: 'play.lycheemc.fun', first_join: 'Not Synced', is_online: false, rank: '—'
     };
   }
 
   function renderProfile() {
     const found = resolvePlayer();
+    const mount = document.getElementById('profileMount');
+    if (!mount) return;
+    if (!found) {
+      document.title = 'Player Lookup • LycheeMC Profile';
+      mount.innerHTML = `
+        <a href="${CFG.pages.leaderboard}" class="page-back-link">&larr; Back to Leaderboard</a>
+        <div class="neo-card" style="padding:36px 26px; text-align:center; background:#FFFFFF;">
+          <div class="pill-badge pill-pink" style="margin-bottom:10px;">ZERO FAKE STATS • PLAYER LOOKUP</div>
+          <h1 class="arcade-title" style="font-size:clamp(28px, 5vw, 44px);">LOOK UP A MINECRAFT PLAYER</h1>
+          <p style="max-width:520px; margin:10px auto 20px; color:var(--ink-soft); font-weight:600;">
+            Enter any Minecraft IGN below to inspect their skin, live status, and synced server stats when your Paper Stats API is connected.
+          </p>
+          <form id="profileLookupForm" style="display:flex; gap:10px; max-width:440px; margin:0 auto; flex-wrap:wrap; justify-content:center;">
+            <input type="text" class="neo-input" id="profileLookupInput" placeholder="Enter Minecraft IGN..." required style="flex:1; min-width:210px;">
+            <button type="submit" class="neo-btn neo-btn-red">View Profile &rarr;</button>
+          </form>
+        </div>
+      `;
+      document.getElementById('profileLookupForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = document.getElementById('profileLookupInput').value.trim();
+        if (q) window.location.href = STATS.profileHref(q);
+      });
+      return;
+    }
+
     document.title = `${found.username} • LycheeMC Profile`;
     const quickChips = STATS.statsState.players.slice(0, 9);
 
-    const mount = document.getElementById('profileMount');
-    if (!mount) return;
     mount.innerHTML = `
       <a href="${CFG.pages.leaderboard}" class="page-back-link">&larr; Back to Leaderboard</a>
 
@@ -44,11 +71,11 @@
           </div>
           <h1 class="arcade-title" style="font-size:clamp(34px, 5vw, 56px); word-break:break-word;">${SHARED.esc(found.username)}</h1>
           <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;">
-            <span>JOINED: ${SHARED.esc(found.first_join)}</span>
+            <span>STATUS: ${SHARED.esc(found.first_join)}</span>
             <span>&bull;</span>
             <span>WORLD: ${SHARED.esc(found.world)}</span>
             <span>&bull;</span>
-            <span class="pill-badge pill-yellow" style="padding:3px 10px;">LEVEL ${found.player_level}</span>
+            <span class="pill-badge pill-yellow" style="padding:3px 10px;">LEVEL ${STATS.hasStat(found.player_level) ? found.player_level : '—'}</span>
           </div>
         </div>
       </section>
@@ -66,14 +93,14 @@
       </div>
 
       <div class="profile-stats-grid">
-        <div class="profile-stat-card" style="background:#FFF7D1;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">NET WORTH</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${STATS.formatCurrency(found.money)}</div></div>
-        <div class="profile-stat-card" style="background:#FFE4E6;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">PLAYER KILLS</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${SHARED.formatInt(found.kills)}</div></div>
-        <div class="profile-stat-card" style="background:#E0F7FF;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">PLAYTIME</div><div style="font-size:24px; font-weight:900; margin-top:8px;">${STATS.formatPlaytime(found.playtime_minutes)}</div></div>
-        <div class="profile-stat-card"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">BLOCKS MINED</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${STATS.formatCompact(found.blocks_mined)}</div></div>
-        <div class="profile-stat-card"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">DEATHS</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${SHARED.formatInt(found.deaths)}</div></div>
-        <div class="profile-stat-card" style="background:#F3E8FF;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">MOB KILLS</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${SHARED.formatInt(found.mob_kills)}</div></div>
-        <div class="profile-stat-card" style="background:#DCFFF0;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">TOTAL VOTES</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${SHARED.formatInt(found.votes_total)}</div></div>
-        <div class="profile-stat-card" style="background:#FFF0F7;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">FIRST JOINED</div><div style="font-size:22px; font-weight:900; margin-top:9px;">${SHARED.esc(found.first_join)}</div></div>
+        <div class="profile-stat-card" style="background:#FFF7D1;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">NET WORTH</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${STATS.fmtCurrencyOrDash(found.money)}</div></div>
+        <div class="profile-stat-card" style="background:#FFE4E6;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">PLAYER KILLS</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${STATS.fmtIntOrDash(found.kills)}</div></div>
+        <div class="profile-stat-card" style="background:#E0F7FF;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">PLAYTIME</div><div style="font-size:24px; font-weight:900; margin-top:8px;">${STATS.fmtPlaytimeOrDash(found.playtime_minutes)}</div></div>
+        <div class="profile-stat-card"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">BLOCKS MINED</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${STATS.fmtCompactOrDash(found.blocks_mined)}</div></div>
+        <div class="profile-stat-card"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">DEATHS</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${STATS.fmtIntOrDash(found.deaths)}</div></div>
+        <div class="profile-stat-card" style="background:#F3E8FF;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">MOB KILLS</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${STATS.fmtIntOrDash(found.mob_kills)}</div></div>
+        <div class="profile-stat-card" style="background:#DCFFF0;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">TOTAL VOTES</div><div style="font-size:28px; font-weight:900; margin-top:6px;">${SHARED.formatInt(found.votes_total || 0)}</div></div>
+        <div class="profile-stat-card" style="background:#FFF0F7;"><div style="font-size:11px; font-weight:900; letter-spacing:.1em; color:var(--ink-muted);">STATS SOURCE</div><div style="font-size:19px; font-weight:900; margin-top:11px;">${found.hasPluginStats ? 'Live Paper API' : 'Not Connected Yet'}</div></div>
       </div>
     `;
 
@@ -103,24 +130,23 @@
       .slice(0, 8);
 
     const rows = pB ? [
-      ['Leaderboard Rank', pA.rank, pB.rank, `#${pA.rank}`, `#${pB.rank}`, true],
-      ['Net Worth', pA.money, pB.money, STATS.formatCurrency(pA.money), STATS.formatCurrency(pB.money), false],
-      ['Player Kills', pA.kills, pB.kills, SHARED.formatInt(pA.kills), SHARED.formatInt(pB.kills), false],
-      ['Deaths', pA.deaths, pB.deaths, SHARED.formatInt(pA.deaths), SHARED.formatInt(pB.deaths), true],
-      ['K/D Ratio', pA.kills / Math.max(1, pA.deaths), pB.kills / Math.max(1, pB.deaths), (pA.kills / Math.max(1, pA.deaths)).toFixed(2), (pB.kills / Math.max(1, pB.deaths)).toFixed(2), false],
-      ['Mob Kills', pA.mob_kills, pB.mob_kills, SHARED.formatInt(pA.mob_kills), SHARED.formatInt(pB.mob_kills), false],
-      ['Blocks Mined', pA.blocks_mined, pB.blocks_mined, STATS.formatCompact(pA.blocks_mined), STATS.formatCompact(pB.blocks_mined), false],
-      ['Playtime', pA.playtime_minutes, pB.playtime_minutes, STATS.formatPlaytime(pA.playtime_minutes), STATS.formatPlaytime(pB.playtime_minutes), false],
-      ['Player Level', pA.player_level, pB.player_level, `Lvl ${pA.player_level}`, `Lvl ${pB.player_level}`, false],
-      ['Total Votes', pA.votes_total, pB.votes_total, SHARED.formatInt(pA.votes_total), SHARED.formatInt(pB.votes_total), false]
+      ['Leaderboard Rank', STATS.hasStat(pA.rank) ? pA.rank : null, STATS.hasStat(pB.rank) ? pB.rank : null, `#${pA.rank}`, `#${pB.rank}`, true],
+      ['Net Worth', pA.money, pB.money, STATS.fmtCurrencyOrDash(pA.money), STATS.fmtCurrencyOrDash(pB.money), false],
+      ['Player Kills', pA.kills, pB.kills, STATS.fmtIntOrDash(pA.kills), STATS.fmtIntOrDash(pB.kills), false],
+      ['Deaths', pA.deaths, pB.deaths, STATS.fmtIntOrDash(pA.deaths), STATS.fmtIntOrDash(pB.deaths), true],
+      ['Mob Kills', pA.mob_kills, pB.mob_kills, STATS.fmtIntOrDash(pA.mob_kills), STATS.fmtIntOrDash(pB.mob_kills), false],
+      ['Blocks Mined', pA.blocks_mined, pB.blocks_mined, STATS.fmtCompactOrDash(pA.blocks_mined), STATS.fmtCompactOrDash(pB.blocks_mined), false],
+      ['Playtime', pA.playtime_minutes, pB.playtime_minutes, STATS.fmtPlaytimeOrDash(pA.playtime_minutes), STATS.fmtPlaytimeOrDash(pB.playtime_minutes), false],
+      ['Player Level', pA.player_level, pB.player_level, STATS.hasStat(pA.player_level) ? `Lvl ${pA.player_level}` : '—', STATS.hasStat(pB.player_level) ? `Lvl ${pB.player_level}` : '—', false],
+      ['Total Votes', pA.votes_total || 0, pB.votes_total || 0, SHARED.formatInt(pA.votes_total || 0), SHARED.formatInt(pB.votes_total || 0), false]
     ] : [];
 
     let winsA = 0, winsB = 0;
     rows.forEach(([, vA, vB, , , low]) => {
-      if (vA === vB) return;
-      if (low ? vA < vB : vA > vB) winsA++; else winsB++;
+      if (!STATS.hasStat(vA) || !STATS.hasStat(vB) || Number(vA) === Number(vB)) return;
+      if (low ? Number(vA) < Number(vB) : Number(vA) > Number(vB)) winsA++; else winsB++;
     });
-    const pctA = Math.round((winsA / Math.max(1, winsA + winsB)) * 100);
+    const pctA = winsA + winsB > 0 ? Math.round((winsA / (winsA + winsB)) * 100) : 50;
 
     body.innerHTML = `
       <div style="margin-bottom:14px;">
@@ -138,8 +164,9 @@
         <div class="ratio-bar"><div style="width:${pctA}%; background:var(--candy-mint);"></div><div style="width:${100 - pctA}%; background:var(--lychee-pink);"></div></div>
         <div>
           ${rows.map(([label, vA, vB, dA, dB, low]) => {
-            const aWin = vA !== vB && (low ? vA < vB : vA > vB);
-            const bWin = vA !== vB && !aWin;
+            const cmp = STATS.hasStat(vA) && STATS.hasStat(vB) && Number(vA) !== Number(vB);
+            const aWin = cmp && (low ? Number(vA) < Number(vB) : Number(vA) > Number(vB));
+            const bWin = cmp && !aWin;
             return `<div class="compare-stat-row"><div class="${aWin ? 'compare-win' : ''}">${SHARED.esc(dA)}</div><div style="font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted);">${SHARED.esc(label)}</div><div style="text-align:right;" class="${bWin ? 'compare-win' : ''}">${SHARED.esc(dB)}</div></div>`;
           }).join('')}
         </div>
