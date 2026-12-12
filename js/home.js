@@ -62,7 +62,14 @@
     const slide = GALLERY_SLIDES[galleryIndex % GALLERY_SLIDES.length];
     const imgEl = document.getElementById('gallerySlideImg');
     const titleEl = document.getElementById('gallerySlideTitle');
-    if (imgEl) { imgEl.src = slide.image; imgEl.alt = slide.title; }
+    if (imgEl) {
+      imgEl.classList.add('is-switching');
+      setTimeout(() => {
+        imgEl.src = slide.image;
+        imgEl.alt = slide.title;
+        imgEl.classList.remove('is-switching');
+      }, 110);
+    }
     if (titleEl) titleEl.textContent = slide.title;
     document.querySelectorAll('.gallery-dot').forEach((dot, idx) => {
       dot.classList.toggle('active', idx === galleryIndex);
@@ -222,6 +229,47 @@
 
     document.getElementById('heroPlayBtn')?.addEventListener('click', SHARED.openPlayModal);
     document.getElementById('soonPlayModalBtn')?.addEventListener('click', SHARED.openPlayModal);
+
+    const clientTabs = document.querySelectorAll('.client-tab-btn');
+    const clientDlBtn = document.getElementById('clientPromoDownloadBtn');
+    const clientDlLabel = document.getElementById('clientPromoDownloadLabel');
+    const clientMeta = document.getElementById('clientPromoMeta');
+    clientTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        clientTabs.forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        if (clientDlBtn && tab.dataset.clientUrl) clientDlBtn.href = tab.dataset.clientUrl;
+        if (clientDlLabel && tab.dataset.clientLabel) clientDlLabel.textContent = tab.dataset.clientLabel;
+        if (clientMeta && tab.dataset.clientMeta) clientMeta.innerHTML = tab.dataset.clientMeta;
+      });
+    });
+
+    const profBtns = document.querySelectorAll('.client-prof-btn');
+    const previewStage = document.getElementById('clientPreviewStage');
+    const previewJvm = document.getElementById('clientPreviewJvm');
+    const previewName = document.getElementById('clientPreviewName');
+    const previewNote = document.getElementById('clientPreviewNote');
+    profBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        profBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        if (previewStage) {
+          previewStage.classList.add('is-switching');
+          setTimeout(() => {
+            if (previewJvm && btn.dataset.profJvm) previewJvm.innerHTML = btn.dataset.profJvm;
+            if (previewName && btn.dataset.profName) previewName.textContent = btn.dataset.profName;
+            if (previewNote && btn.dataset.profNote) previewNote.textContent = btn.dataset.profNote;
+            previewStage.classList.remove('is-switching');
+          }, 120);
+        }
+      });
+    });
   }
 
   initStaticSections();

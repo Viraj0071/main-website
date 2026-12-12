@@ -2332,3 +2332,291 @@ html {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* ============================================================================
+   LAUNCHER PROMO SPOTLIGHT + ENHANCED HERO, FAQ & GALLERY ANIMATIONS
+   ============================================================================ */
+.hero-mascot-wrap,
+.hero-headline,
+.hero-action-grid,
+.hero-client-strip {
+  animation: heroPopIn 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-headline { animation-delay: 60ms; }
+.hero-action-grid { animation-delay: 120ms; }
+.hero-client-strip { animation-delay: 170ms; }
+
+@keyframes heroPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-client-strip {
+  margin: 18px auto 0;
+  max-width: 720px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  background: var(--surface-white);
+  border: var(--border);
+  border-radius: var(--r-full);
+  box-shadow: var(--shadow-sm);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-client-strip:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
+}
+
+.client-strip-badge {
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+}
+
+.client-strip-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.client-strip-cta {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--lychee-red);
+}
+
+/* Dedicated Launcher Promo Card */
+.client-promo-card {
+  padding: 32px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF3F9 100%);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.client-promo-title {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.05;
+}
+
+.client-promo-desc {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  max-width: 54ch;
+}
+
+.client-platform-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.client-tab-btn,
+.client-prof-btn {
+  padding: 8px 14px;
+  border-radius: var(--r-full);
+  border: 2.5px solid var(--ink);
+  background: var(--surface-white);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.client-tab-btn:hover,
+.client-prof-btn:hover {
+  transform: translateY(-2px);
+}
+
+.client-tab-btn.active {
+  background: var(--candy-yellow);
+  box-shadow: var(--shadow-sm);
+}
+
+.client-promo-meta {
+  margin-top: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.client-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Dark Mini Launcher Preview Card inside Promo */
+.client-preview-box {
+  background: #101219;
+  color: #F4F5F8;
+  border: var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.client-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #171A23;
+  border-bottom: 2px solid #262B38;
+}
+
+.client-preview-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.cdot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.cdot.red { background: #FF5F57; }
+.cdot.yellow { background: #FEBC2E; }
+.cdot.green { background: #28C840; }
+
+.client-preview-stage {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.client-preview-stage.is-switching {
+  opacity: 0.45;
+  transform: translateY(4px);
+}
+
+.client-preview-pill {
+  align-self: flex-start;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 46, 91, 0.16);
+  border: 1px solid rgba(255, 46, 91, 0.45);
+  color: #FF8DA1;
+}
+
+.client-preview-name {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.client-preview-note {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #B8BFCE;
+}
+
+.client-preview-pinned {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6EE7B7;
+}
+
+.client-profile-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px 14px;
+  background: #151822;
+  border-top: 2px solid #262B38;
+}
+
+.client-prof-btn {
+  background: #1E2230;
+  color: #CBD5E1;
+  border-color: #31384B;
+  text-align: center;
+}
+
+.client-prof-btn.active {
+  background: var(--lychee-red);
+  border-color: #FF7591;
+  color: #FFFFFF;
+}
+
+/* Smooth Gallery & FAQ Accordion Transitions */
+.gallery-slide-img.is-switching {
+  opacity: 0.35;
+  transform: scale(1.015);
+}
+
+.faq-chevron {
+  display: inline-block;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-item.open .faq-body {
+  animation: faqReveal 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .client-promo-card {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mascot-wrap,
+  .hero-headline,
+  .hero-action-grid,
+  .hero-client-strip,
+  .faq-item.open .faq-body {
+    animation: none !important;
+  }
+}
