@@ -137,6 +137,7 @@
                   <li><a href="${P.vote}" class="nav-link ${active === 'vote' ? 'active' : ''}">Vote</a></li>
                   <li><a href="${P.rules}" class="nav-link ${active === 'rules' ? 'active' : ''}">Rules</a></li>
                   <li><a href="${P.support}" class="nav-link ${active === 'support' ? 'active' : ''}">Support</a></li>
+                  <li><a href="${P.client}" target="_blank" rel="noopener noreferrer" class="nav-link">Client</a></li>
                 </ul>
               </nav>
 
@@ -167,6 +168,7 @@
             <a href="${P.vote}" class="nav-overlay-item ${active === 'vote' ? 'active' : ''}"><span>Vote</span><span>&rarr;</span></a>
             <a href="${P.rules}" class="nav-overlay-item ${active === 'rules' ? 'active' : ''}"><span>Rules</span><span>&rarr;</span></a>
             <a href="${P.support}" class="nav-overlay-item ${active === 'support' ? 'active' : ''}"><span>Support</span><span>&rarr;</span></a>
+            <a href="${P.client}" target="_blank" rel="noopener noreferrer" class="nav-overlay-item"><span>Lychee Client</span><span>&nearr;</span></a>
             <a href="${P.store}" class="nav-overlay-item store-highlight"><span>The Store</span><span>&rarr;</span></a>
           </div>
         </div>
@@ -210,6 +212,7 @@
                   <li><a href="${P.vote}">Vote &amp; Top Voters</a></li>
                   <li><a href="${P.patrons}">Patrons Hall</a></li>
                   <li><a href="${P.store}">The Store</a></li>
+                  <li><a href="${P.client}" target="_blank" rel="noopener noreferrer">Lychee Client</a></li>
                   <li><a href="${P.support}">Support Hub</a></li>
                 </ul>
               </div>
@@ -276,6 +279,9 @@
             </div>
 
             <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+              <a href="${P.client}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-red">
+                Download Lychee Client &rarr;
+              </a>
               <a href="${CFG.discord.url}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-mint" style="flex:1;">
                 Join Discord Community &rarr;
               </a>
