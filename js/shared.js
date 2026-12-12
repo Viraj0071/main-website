@@ -475,10 +475,53 @@
     listeners.add(fn);
   }
 
+  function initSmoothReveals() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    const observeTargets = () => {
+      document
+        .querySelectorAll('.section-block, .feature-card, .legend-card, .faq-item, .discord-community-card')
+        .forEach((el, idx) => {
+          if (el.dataset.revealBound) return;
+          el.dataset.revealBound = '1';
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) return;
+          el.style.transitionDelay = `${Math.min((idx % 5) * 45, 180)}ms`;
+          el.classList.add('anim-reveal');
+          io.observe(el);
+        });
+    };
+
+    observeTargets();
+    const root = document.getElementById('appRoot');
+    if (root && 'MutationObserver' in window) {
+      const mo = new MutationObserver(() => observeTargets());
+      mo.observe(root, { childList: true, subtree: true });
+    }
+  }
+
   injectChrome();
   updateChromeCounts();
   pollLiveStatus();
   setInterval(pollLiveStatus, CFG.refreshIntervalMs);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSmoothReveals);
+  } else {
+    initSmoothReveals();
+  }
 
   window.LYCHEEMC_SHARED = {
     live,

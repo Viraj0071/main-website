@@ -2238,3 +2238,97 @@ main#appRoot {
   opacity: 1;
   transform: translateY(0);
 }
+
+
+/* ============================================================================
+   SMOOTH TRANSITIONS, MODAL SPRINGS & SCROLL REVEALS
+   ============================================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+.nav-bar-full,
+.nav-link,
+.nav-store-btn,
+.neo-btn,
+.feature-card,
+.legend-card,
+.faq-item,
+.ip-action-card,
+.play-action-card,
+.social-square,
+.gallery-slide-img {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 220ms ease;
+}
+
+.feature-card:hover,
+.legend-card:hover,
+.ip-action-card:hover,
+.play-action-card:hover,
+.social-square:hover {
+  transform: translateY(-3px);
+}
+
+.modal-backdrop.open {
+  animation: backdropFadeIn 200ms ease forwards;
+}
+
+.modal-backdrop.open .modal-card {
+  animation: modalSpringIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nav-overlay.open {
+  animation: backdropFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSpringIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .anim-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
