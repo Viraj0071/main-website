@@ -387,24 +387,15 @@ img {
   cursor: pointer;
 }
 
-/* Compact Scrolled / Inner Header State */
+/* Scrolled Header State (keeps full navbar visible on all pages) */
 .site-header.is-compact .nav-bar-full {
-  background: rgba(255, 248, 252, 0.94);
-  backdrop-filter: blur(10px);
-  padding: 8px 14px;
-}
-
-.site-header.is-compact .nav-links,
-.site-header.is-compact .nav-brand-text {
-  display: none;
-}
-
-.site-header.is-compact .nav-hamburger {
-  display: inline-flex;
+  background: var(--lychee-red);
+  box-shadow: var(--shadow-md);
+  padding: 8px 16px;
 }
 
 .nav-live-pill {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   background: var(--ink);
@@ -417,11 +408,7 @@ img {
   box-shadow: var(--shadow-sm);
 }
 
-.site-header.is-compact .nav-live-pill {
-  display: inline-flex;
-}
-
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .nav-links { display: none; }
   .nav-hamburger { display: inline-flex; }
 }

@@ -114,7 +114,7 @@
     const headerMount = document.getElementById('siteHeaderMount');
     if (headerMount) {
       headerMount.innerHTML = `
-        <header class="site-header ${isHome ? '' : 'is-compact'}" id="siteHeader">
+        <header class="site-header" id="siteHeader">
           <div class="nav-shell">
             <div class="nav-bar-full">
               <div style="display:flex; align-items:center; gap:12px;">
@@ -305,7 +305,7 @@
 
     const updateScroll = () => {
       if (!siteHeader) return;
-      siteHeader.classList.toggle('is-compact', !isHome || window.scrollY > 110);
+      siteHeader.classList.toggle('is-compact', window.scrollY > 110);
     };
     window.addEventListener('scroll', updateScroll, { passive: true });
     updateScroll();
