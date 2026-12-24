@@ -114,7 +114,7 @@
     const headerMount = document.getElementById('siteHeaderMount');
     if (headerMount) {
       headerMount.innerHTML = `
-        <header class="site-header" id="siteHeader">
+        <header class="site-header ${isHome ? '' : 'is-compact'}" id="siteHeader">
           <div class="nav-shell">
             <div class="nav-bar-full">
               <div style="display:flex; align-items:center; gap:12px;">
@@ -137,11 +137,14 @@
                   <li><a href="${P.vote}" class="nav-link ${active === 'vote' ? 'active' : ''}">Vote</a></li>
                   <li><a href="${P.rules}" class="nav-link ${active === 'rules' ? 'active' : ''}">Rules</a></li>
                   <li><a href="${P.support}" class="nav-link ${active === 'support' ? 'active' : ''}">Support</a></li>
-                  <li><a href="${P.client}" target="_blank" rel="noopener noreferrer" class="nav-link">Client</a></li>
                 </ul>
               </nav>
 
               <div class="nav-actions">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark or light theme" title="Switch Dark / Light theme">
+                  <span id="themeToggleIcon">🌙</span>
+                  <span id="themeToggleLabel">Dark</span>
+                </button>
                 <a href="${P.store}" class="nav-store-btn">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                   <span>Store</span>
@@ -151,6 +154,10 @@
                 </button>
               </div>
             </div>
+            <div class="xmas-main-lights" id="xmasMainLights" aria-hidden="true"></div>
+            <a href="${P.store}" class="xmas-promo-strip">
+              <span>🎄 <strong>CHRISTMAS SALE:</strong> Use code <code>CHRISTMAS25</code> for <strong>25% OFF</strong> on <strong>store.lycheemc.fun</strong> &rarr;</span>
+            </a>
           </div>
         </header>
 
@@ -168,8 +175,8 @@
             <a href="${P.vote}" class="nav-overlay-item ${active === 'vote' ? 'active' : ''}"><span>Vote</span><span>&rarr;</span></a>
             <a href="${P.rules}" class="nav-overlay-item ${active === 'rules' ? 'active' : ''}"><span>Rules</span><span>&rarr;</span></a>
             <a href="${P.support}" class="nav-overlay-item ${active === 'support' ? 'active' : ''}"><span>Support</span><span>&rarr;</span></a>
-            <a href="${P.client}" target="_blank" rel="noopener noreferrer" class="nav-overlay-item"><span>Lychee Client</span><span>&nearr;</span></a>
             <a href="${P.store}" class="nav-overlay-item store-highlight"><span>The Store</span><span>&rarr;</span></a>
+            <button type="button" class="nav-overlay-item" id="themeToggleOverlayBtn" style="width:100%; cursor:pointer;"><span>Switch Theme (Light / Dark)</span><span id="themeToggleOverlayIcon">🌙</span></button>
           </div>
         </div>
       `;
@@ -212,7 +219,6 @@
                   <li><a href="${P.vote}">Vote &amp; Top Voters</a></li>
                   <li><a href="${P.patrons}">Patrons Hall</a></li>
                   <li><a href="${P.store}">The Store</a></li>
-                  <li><a href="${P.client}" target="_blank" rel="noopener noreferrer">Lychee Client</a></li>
                   <li><a href="${P.support}">Support Hub</a></li>
                 </ul>
               </div>
@@ -279,9 +285,6 @@
             </div>
 
             <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
-              <a href="${P.client}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-red">
-                Download Lychee Client &rarr;
-              </a>
               <a href="${CFG.discord.url}" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-mint" style="flex:1;">
                 Join Discord Community &rarr;
               </a>
@@ -305,7 +308,7 @@
 
     const updateScroll = () => {
       if (!siteHeader) return;
-      siteHeader.classList.toggle('is-compact', window.scrollY > 110);
+      siteHeader.classList.toggle('is-compact', !isHome || window.scrollY > 110);
     };
     window.addEventListener('scroll', updateScroll, { passive: true });
     updateScroll();
@@ -475,53 +478,80 @@
     listeners.add(fn);
   }
 
-  function initSmoothReveals() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!('IntersectionObserver' in window)) return;
+  function applyTheme(theme) {
+    const t = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('lycheemc_theme', t);
+    const icon = document.getElementById('themeToggleIcon');
+    const label = document.getElementById('themeToggleLabel');
+    const oIcon = document.getElementById('themeToggleOverlayIcon');
+    if (icon) icon.textContent = t === 'dark' ? '☀️' : '🌙';
+    if (label) label.textContent = t === 'dark' ? 'Light' : 'Dark';
+    if (oIcon) oIcon.textContent = t === 'dark' ? '☀️' : '🌙';
+  }
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
-    );
+  function initChristmasMainEffects() {
+    const savedTheme = localStorage.getItem('lycheemc_theme') || 'light';
+    applyTheme(savedTheme);
 
-    const observeTargets = () => {
-      document
-        .querySelectorAll('.section-block, .feature-card, .legend-card, .faq-item, .discord-community-card')
-        .forEach((el, idx) => {
-          if (el.dataset.revealBound) return;
-          el.dataset.revealBound = '1';
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.92) return;
-          el.style.transitionDelay = `${Math.min((idx % 5) * 45, 180)}ms`;
-          el.classList.add('anim-reveal');
-          io.observe(el);
-        });
+    const toggleHandler = () => {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
     };
+    document.getElementById('themeToggleBtn')?.addEventListener('click', toggleHandler);
+    document.getElementById('themeToggleOverlayBtn')?.addEventListener('click', toggleHandler);
 
-    observeTargets();
-    const root = document.getElementById('appRoot');
-    if (root && 'MutationObserver' in window) {
-      const mo = new MutationObserver(() => observeTargets());
-      mo.observe(root, { childList: true, subtree: true });
+    const lights = document.getElementById('xmasMainLights');
+    if (lights && !lights.childElementCount) {
+      const colors = ['red', 'gold', 'green', 'cyan'];
+      const count = Math.min(44, Math.max(18, Math.floor(window.innerWidth / 34)));
+      lights.innerHTML = Array.from({ length: count }, (_, i) => `<span class="xmas-main-bulb ${colors[i % colors.length]}" style="animation-delay:${(i % 4) * 0.35}s"></span>`).join('');
+    }
+
+    if (!document.getElementById('xmasMainSnow')) {
+      const canvas = document.createElement('canvas');
+      canvas.id = 'xmasMainSnow';
+      canvas.className = 'xmas-snow-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.prepend(canvas);
+      const ctx = canvas.getContext && canvas.getContext('2d');
+      if (ctx) {
+        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+        resize();
+        window.addEventListener('resize', resize);
+        const flakes = Array.from({ length: 55 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.2 + Math.random() * 2.4,
+          v: 0.4 + Math.random() * 1.0,
+          dx: (Math.random() - 0.5) * 0.4
+        }));
+        const step = () => {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.72)' : 'rgba(186, 230, 253, 0.82)';
+          for (const f of flakes) {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            f.y += f.v;
+            f.x += f.dx;
+            if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+            if (f.x > canvas.width) f.x = 0;
+            if (f.x < 0) f.x = canvas.width;
+          }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
     }
   }
 
   injectChrome();
+  initChristmasMainEffects();
   updateChromeCounts();
   pollLiveStatus();
   setInterval(pollLiveStatus, CFG.refreshIntervalMs);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSmoothReveals);
-  } else {
-    initSmoothReveals();
-  }
 
   window.LYCHEEMC_SHARED = {
     live,
