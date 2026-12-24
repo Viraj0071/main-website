@@ -341,7 +341,7 @@ img {
 }
 
 .nav-link.active {
-  background: #FFFFFF;
+  background: var(--surface-white);
   color: var(--ink);
   border-color: var(--ink);
   box-shadow: 2px 2px 0 var(--ink);
@@ -695,7 +695,7 @@ main#appRoot {
 }
 
 .ip-action-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-lg);
   padding: 18px 20px;
@@ -1031,7 +1031,7 @@ main#appRoot {
   height: 10px;
   border-radius: 50%;
   border: 2px solid var(--ink);
-  background: #FFFFFF;
+  background: var(--surface-white);
   cursor: pointer;
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
@@ -1047,7 +1047,7 @@ main#appRoot {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   box-shadow: var(--shadow-sm);
   display: grid;
@@ -1106,7 +1106,7 @@ main#appRoot {
   box-shadow: 7px 7px 0 var(--ink);
 }
 .legend-card.rank-1 {
-  background: linear-gradient(180deg, #FFF7D1 0%, #FFFFFF 45%);
+  background: linear-gradient(180deg, #2d2511 0%, var(--surface-white) 50%);
 }
 
 .legend-rank-chip {
@@ -1179,7 +1179,7 @@ main#appRoot {
 }
 
 .faq-item {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-sm);
@@ -1270,7 +1270,7 @@ main#appRoot {
 }
 
 .discord-status-box {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-lg);
   padding: 22px;
@@ -1301,7 +1301,7 @@ main#appRoot {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: var(--surface-white);
 }
 
 /* ============================================================================
@@ -1316,7 +1316,7 @@ main#appRoot {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 8px 16px;
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-full);
   box-shadow: var(--shadow-sm);
@@ -1348,7 +1348,7 @@ main#appRoot {
 
 .neo-input {
   width: 100%;
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-md);
   padding: 11px 15px;
@@ -1362,7 +1362,7 @@ main#appRoot {
 }
 
 .network-stats-panel {
-  background: linear-gradient(135deg, #FFF0F7 0%, #FFFBEB 55%, #EFF6FF 100%);
+  background: linear-gradient(135deg, #29141a 0%, #16241f 55%, #12242e 100%);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 26px;
@@ -1385,7 +1385,7 @@ main#appRoot {
 }
 
 .metric-tile {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: 2.5px solid var(--ink);
   border-radius: var(--r-md);
   padding: 14px 16px;
@@ -1408,7 +1408,7 @@ main#appRoot {
 
 .metric-summary-banner {
   margin-top: 18px;
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-md);
   padding: 14px 18px;
@@ -1449,7 +1449,7 @@ main#appRoot {
 }
 
 .podium-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 22px 18px;
@@ -1461,16 +1461,16 @@ main#appRoot {
 .podium-card:hover { transform: translateY(-4px); }
 
 .podium-card.first {
-  background: linear-gradient(180deg, #FFE885 0%, #FFF8DB 38%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #3b2f10 0%, var(--surface-white) 50%);
   padding-top: 30px;
   padding-bottom: 26px;
   box-shadow: var(--shadow-lg);
 }
 .podium-card.second {
-  background: linear-gradient(180deg, #E2E8F0 0%, #FFFFFF 55%);
+  background: linear-gradient(180deg, #1f2d2a 0%, var(--surface-white) 55%);
 }
 .podium-card.third {
-  background: linear-gradient(180deg, #FDBA74 0%, #FFFFFF 55%);
+  background: linear-gradient(180deg, #311d15 0%, var(--surface-white) 55%);
 }
 
 /* Controls Row */
@@ -1494,7 +1494,7 @@ main#appRoot {
   padding: 9px 16px;
   border-radius: var(--r-md);
   border: 2.5px solid var(--ink);
-  background: #FFFFFF;
+  background: var(--surface-white);
   font-weight: 800;
   font-size: 13px;
   text-transform: uppercase;
@@ -1518,7 +1518,7 @@ main#appRoot {
   top: calc(100% + 10px);
   right: 0;
   width: min(360px, 100%);
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-lg);
   padding: 18px;
@@ -1565,7 +1565,7 @@ main#appRoot {
 }
 
 .lb-row {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: 2.5px solid var(--ink);
   border-radius: var(--r-md);
   padding: 13px 18px;
@@ -1685,7 +1685,7 @@ main#appRoot {
   padding: 6px 12px;
   border-radius: var(--r-full);
   border: 2px solid var(--ink);
-  background: #FFFFFF;
+  background: var(--surface-white);
   font-size: 12.5px;
   font-weight: 800;
   white-space: nowrap;
@@ -1701,7 +1701,7 @@ main#appRoot {
 }
 
 .profile-stat-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-lg);
   padding: 18px;
@@ -1758,7 +1758,7 @@ main#appRoot {
 }
 
 .top-voters-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 22px;
@@ -1808,7 +1808,7 @@ main#appRoot {
 }
 
 .vote-site-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-lg);
   padding: 18px;
@@ -1829,7 +1829,7 @@ main#appRoot {
 .patrons-empty-card {
   max-width: 720px;
   margin: 28px auto 0;
-  background: linear-gradient(180deg, #FFF7D6 0%, #FFFFFF 45%);
+  background: linear-gradient(180deg, #2d2511 0%, var(--surface-white) 50%);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 46px 28px;
@@ -1854,7 +1854,7 @@ main#appRoot {
    RULES PAGE (/rules)
    ============================================================================ */
 .rules-hero-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-xl);
   overflow: hidden;
@@ -1899,7 +1899,7 @@ main#appRoot {
 }
 
 .rule-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-lg);
   padding: 24px;
@@ -1937,7 +1937,7 @@ main#appRoot {
 }
 
 .support-form-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 28px;
@@ -1993,7 +1993,7 @@ main#appRoot {
    LEGAL PAGES (/terms & /privacy)
    ============================================================================ */
 .legal-hero {
-  background: linear-gradient(135deg, #FFE4F1 0%, #E0F2FE 100%);
+  background: linear-gradient(135deg, #29141a 0%, #12242e 100%);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 32px;
@@ -2002,7 +2002,7 @@ main#appRoot {
 }
 
 .legal-body-card {
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 30px;
@@ -2048,7 +2048,7 @@ main#appRoot {
   max-width: 580px;
   max-height: 92vh;
   overflow-y: auto;
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: var(--border);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-lg);
@@ -2203,7 +2203,7 @@ main#appRoot {
   width: 42px;
   height: 42px;
   border-radius: var(--r-sm);
-  background: #FFFFFF;
+  background: var(--surface-white);
   border: 2.5px solid var(--ink);
   box-shadow: var(--shadow-sm);
   display: grid;
@@ -2672,3 +2672,8 @@ html[data-theme="dark"] .toast-pill {
     padding: 22px 18px;
   }
 }
+
+
+/* Ensure inputs & vote cards stay dark-themed */
+input, select, textarea { background: #0c1412 !important; color: var(--ink) !important; }
+.vote-site-card, .top-voters-card, .voter-row, .lb-toolbar, .lb-table-card, .support-form-card, .legal-card { background: var(--surface-white) !important; color: var(--ink) !important; }
