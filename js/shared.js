@@ -142,10 +142,6 @@
               </nav>
 
               <div class="nav-actions">
-                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark or light theme" title="Switch Dark / Light theme">
-                  <span id="themeToggleIcon">🌙</span>
-                  <span id="themeToggleLabel">Dark</span>
-                </button>
                 <a href="${P.store}" class="nav-store-btn">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                   <span>Store</span>
@@ -178,7 +174,6 @@
             <a href="${P.support}" class="nav-overlay-item ${active === 'support' ? 'active' : ''}"><span>Support</span><span>&rarr;</span></a>
             <a href="${P.client}" target="_blank" rel="noopener noreferrer" class="nav-overlay-item"><span>Lychee Client</span><span>&nearr;</span></a>
             <a href="${P.store}" class="nav-overlay-item store-highlight"><span>The Store</span><span>&rarr;</span></a>
-            <button type="button" class="nav-overlay-item" id="themeToggleOverlayBtn" style="width:100%; cursor:pointer;"><span>Switch Theme (Light / Dark)</span><span id="themeToggleOverlayIcon">🌙</span></button>
           </div>
         </div>
       `;
@@ -480,18 +475,6 @@
     listeners.add(fn);
   }
 
-  function applyTheme(theme) {
-    const t = theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
-    localStorage.setItem('lycheemc_theme', t);
-    const icon = document.getElementById('themeToggleIcon');
-    const label = document.getElementById('themeToggleLabel');
-    const oIcon = document.getElementById('themeToggleOverlayIcon');
-    if (icon) icon.textContent = t === 'dark' ? '☀️' : '🌙';
-    if (label) label.textContent = t === 'dark' ? 'Light' : 'Dark';
-    if (oIcon) oIcon.textContent = t === 'dark' ? '☀️' : '🌙';
-  }
-
   function initChristmasMainEffects() {
     if ((location.protocol === 'http:' || location.protocol === 'https:') && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       const p = location.pathname;
@@ -501,15 +484,7 @@
         history.replaceState(null, '', p.slice(0, -5) + location.search + location.hash);
       }
     }
-    const savedTheme = localStorage.getItem('lycheemc_theme') || 'light';
-    applyTheme(savedTheme);
-
-    const toggleHandler = () => {
-      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      applyTheme(cur === 'dark' ? 'light' : 'dark');
-    };
-    document.getElementById('themeToggleBtn')?.addEventListener('click', toggleHandler);
-    document.getElementById('themeToggleOverlayBtn')?.addEventListener('click', toggleHandler);
+    document.documentElement.setAttribute('data-theme', 'dark');
 
     const lights = document.getElementById('xmasMainLights');
     if (lights && !lights.childElementCount) {
@@ -537,9 +512,8 @@
           dx: (Math.random() - 0.5) * 0.4
         }));
         const step = () => {
-          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.72)' : 'rgba(186, 230, 253, 0.82)';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
           for (const f of flakes) {
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);

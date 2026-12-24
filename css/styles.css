@@ -4,30 +4,30 @@
    ============================================================================ */
 
 :root {
-  /* Christmas Light Neo-Pop Surfaces */
-  --bg-cream: #F6FBF9;
-  --bg-dot: #C7E6D8;
-  --surface-white: #FFFFFF;
-  --surface-blush: #FFE5E7;
-  --surface-blush-soft: #FFF4F5;
-  --surface-mint: #DCFCE7;
-  --surface-lemon: #FEF9C3;
-  --surface-sky: #E0F2FE;
-  --surface-lavender: #F3E8FF;
+  /* Christmas Dark Neo-Pop Surfaces (Default & Only Theme) */
+  --bg-cream: #0c1412;
+  --bg-dot: #1a2e27;
+  --surface-white: #14211d;
+  --surface-blush: #29161b;
+  --surface-blush-soft: #1a2924;
+  --surface-mint: #122b20;
+  --surface-lemon: #292312;
+  --surface-sky: #12242e;
+  --surface-lavender: #211a2e;
 
-  /* Ink & Borders (Deep Pine) */
-  --ink: #0F291E;
-  --ink-soft: #2D5242;
-  --ink-muted: #4B7361;
+  /* Ink & Borders */
+  --ink: #f1faf6;
+  --ink-soft: #c7ddd4;
+  --ink-muted: #8fb2a4;
   --border-w: 3px;
-  --border: var(--border-w) solid var(--ink);
+  --border: var(--border-w) solid rgba(255, 255, 255, 0.16);
 
   /* Brand & Christmas Accents */
   --lychee-red: #D92638;
   --lychee-red-hover: #B91C2C;
   --lychee-pink: #22C55E;
-  --lychee-pink-light: #BBF7D0;
-  --lychee-berry: #15803D;
+  --lychee-pink-light: #166534;
+  --lychee-berry: #4ADE80;
 
   --candy-mint: #86EFAC;
   --candy-mint-deep: #16A34A;
@@ -38,9 +38,9 @@
   --candy-purple: #A7F3D0;
 
   /* Neo Shadows */
-  --shadow-sm: 3px 3px 0 var(--ink);
-  --shadow-md: 5px 5px 0 var(--ink);
-  --shadow-lg: 8px 8px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 #040907;
+  --shadow-md: 5px 5px 0 #040907;
+  --shadow-lg: 8px 8px 0 #040907;
   --shadow-red: 5px 5px 0 var(--lychee-red);
 
   /* Typography */
@@ -163,21 +163,21 @@ img {
 
 .neo-btn-mint {
   background: var(--candy-mint);
-  color: var(--ink);
+  color: #0F291E;
 }
 
 .neo-btn-yellow {
   background: var(--candy-yellow);
-  color: var(--ink);
+  color: #0F291E;
 }
 
 .neo-btn-white {
-  background: #FFFFFF;
-  color: var(--ink);
+  background: #1C2E28;
+  color: #F1FAF6;
 }
 
 .neo-btn-plum {
-  background: var(--ink);
+  background: var(--lychee-red);
   color: #FFFFFF;
 }
 
@@ -2370,6 +2370,9 @@ html[data-theme="dark"] .nav-bar-full,
 html[data-theme="dark"] .hero-card,
 html[data-theme="dark"] .bento-card,
 html[data-theme="dark"] .trailer-card,
+html[data-theme="dark"] .trailer-soon-card,
+html[data-theme="dark"] .discord-community-card,
+html[data-theme="dark"] .discord-status-card,
 html[data-theme="dark"] .event-card,
 html[data-theme="dark"] .modal-card,
 html[data-theme="dark"] .ip-action-card,
@@ -2385,9 +2388,29 @@ html[data-theme="dark"] .lb-controls,
 html[data-theme="dark"] .patron-card,
 html[data-theme="dark"] .profile-card,
 html[data-theme="dark"] .faq-item,
-html[data-theme="dark"] .site-footer {
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .bento-card > div[style*="background"],
+html[data-theme="dark"] .discord-community-card > div {
   background: var(--surface-white) !important;
   color: var(--ink);
+}
+
+html[data-theme="dark"] .trailer-soon-card {
+  background: linear-gradient(135deg, #2b1218 0%, #162620 52%, #0f291e 100%) !important;
+}
+
+html[data-theme="dark"] .discord-community-card {
+  background: linear-gradient(135deg, #29141a 0%, #172621 55%, #12242e 100%) !important;
+}
+
+html[data-theme="dark"] .bento-icon-box,
+html[data-theme="dark"] .feature-icon-box {
+  color: #0F291E !important;
+}
+
+html[data-theme="dark"] .nav-link.active {
+  background: #22c55e;
+  color: #0f291e !important;
 }
 
 html[data-theme="dark"] .dot-pattern-blush {
