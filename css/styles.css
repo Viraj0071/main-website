@@ -2409,8 +2409,14 @@ html[data-theme="dark"] .feature-icon-box {
 }
 
 html[data-theme="dark"] .nav-link.active {
-  background: #22c55e;
+  background: #22c55e !important;
   color: #0f291e !important;
+  border-color: #86efac !important;
+}
+
+.nav-store-btn {
+  background: #D92638 !important;
+  color: #FFFFFF !important;
 }
 
 html[data-theme="dark"] .dot-pattern-blush {
