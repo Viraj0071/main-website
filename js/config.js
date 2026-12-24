@@ -17,17 +17,16 @@ window.LYCHEEMC_CONFIG = {
   },
 
   pages: {
-    home: 'index.html',
-    leaderboard: 'leaderboard.html',
-    profile: 'profile.html',
-    patrons: 'patrons.html',
-    vote: 'vote.html',
-    rules: 'rules.html',
-    support: 'support.html',
-    terms: 'terms.html',
-    privacy: 'privacy.html',
-    store: 'https://store.lycheemc.fun',
-    client: 'https://client.lycheemc.fun'
+    home: '/',
+    leaderboard: '/leaderboard',
+    profile: '/profile',
+    patrons: '/patrons',
+    vote: '/vote',
+    rules: '/rules',
+    support: '/support',
+    terms: '/terms',
+    privacy: '/privacy',
+    store: 'https://store.lycheemc.fun'
   },
 
   // Optional live backend integration endpoints:

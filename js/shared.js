@@ -491,6 +491,14 @@
   }
 
   function initChristmasMainEffects() {
+    if ((location.protocol === 'http:' || location.protocol === 'https:') && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      const p = location.pathname;
+      if (p.endsWith('/index.html')) {
+        history.replaceState(null, '', p.slice(0, -10) + location.search + location.hash);
+      } else if (p.endsWith('.html')) {
+        history.replaceState(null, '', p.slice(0, -5) + location.search + location.hash);
+      }
+    }
     const savedTheme = localStorage.getItem('lycheemc_theme') || 'light';
     applyTheme(savedTheme);
 
