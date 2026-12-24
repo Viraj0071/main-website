@@ -2264,7 +2264,7 @@ main#appRoot {
   z-index: 1;
 }
 
-body > *:not(.xmas-snow-canvas):not(.nav-overlay):not(.modal-backdrop):not(.toast-pill) {
+body > *:not(.xmas-snow-canvas):not(.nav-overlay):not(.modal-backdrop):not(.toast-pill):not(.lychee-ai-root) {
   position: relative;
   z-index: 2;
 }
@@ -2683,14 +2683,20 @@ html[data-theme="dark"] .toast-pill {
    LYCHEEAI FLOATING ASSISTANT WIDGET
    ============================================================================ */
 .lychee-ai-root {
-  position: fixed;
+  position: fixed !important;
   right: 20px;
   bottom: 20px;
-  z-index: 220;
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+}
+
+.profile-stat-card,
+.nav-hamburger {
+  background: var(--surface-white) !important;
+  color: var(--ink) !important;
 }
 
 .lychee-ai-fab {
