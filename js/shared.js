@@ -531,8 +531,114 @@
     }
   }
 
+  function initLycheeAiAssistant() {
+    if (document.getElementById('lycheeAiRoot')) return;
+    const root = document.createElement('div');
+    root.id = 'lycheeAiRoot';
+    root.className = 'lychee-ai-root';
+    root.innerHTML = `
+      <div class="lychee-ai-panel" id="lycheeAiPanel" aria-hidden="true">
+        <div class="lychee-ai-head">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="lychee-ai-avatar">🎄</span>
+            <div>
+              <div style="font-weight:900; font-size:14px;">LycheeAI Assistant</div>
+              <div style="font-size:11px; opacity:.85;">Online &bull; Ask anything about LycheeMC</div>
+            </div>
+          </div>
+          <button type="button" class="lychee-ai-close" id="lycheeAiClose" aria-label="Close AI Assistant">&times;</button>
+        </div>
+        <div class="lychee-ai-msgs" id="lycheeAiMsgs">
+          <div class="lychee-ai-msg bot">
+            Hey! 👋 I'm <strong>LycheeAI</strong>. Ask me about server IP/port, ranks, <strong>CHRISTMAS25</strong> promo, voting, rules, or live players!
+          </div>
+        </div>
+        <div class="lychee-ai-chips">
+          <button type="button" class="lychee-ai-chip" data-ai-q="How do I join?">How to join?</button>
+          <button type="button" class="lychee-ai-chip" data-ai-q="Any promo code?">Promo code</button>
+          <button type="button" class="lychee-ai-chip" data-ai-q="What ranks are in the store?">Ranks &amp; Store</button>
+          <button type="button" class="lychee-ai-chip" data-ai-q="How many players are online?">Players online</button>
+        </div>
+        <form class="lychee-ai-form" id="lycheeAiForm">
+          <input type="text" id="lycheeAiInput" placeholder="Ask LycheeAI..." autocomplete="off" required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+      <button type="button" class="lychee-ai-fab" id="lycheeAiFab" aria-label="Open LycheeAI Assistant">
+        <span>🤖</span>
+        <span>Ask LycheeAI</span>
+      </button>
+    `;
+    document.body.appendChild(root);
+
+    const panel = document.getElementById('lycheeAiPanel');
+    const msgs = document.getElementById('lycheeAiMsgs');
+    const input = document.getElementById('lycheeAiInput');
+    const toggle = (open) => {
+      const next = typeof open === 'boolean' ? open : !panel.classList.contains('open');
+      panel.classList.toggle('open', next);
+      panel.setAttribute('aria-hidden', next ? 'false' : 'true');
+      if (next) setTimeout(() => input && input.focus(), 60);
+    };
+
+    const replyFor = (q) => {
+      const t = q.toLowerCase();
+      if (/ip|join|connect|port|bedrock|java|version|server/.test(t)) {
+        return `Connect on <strong>play.lycheemc.fun</strong> (Port <strong>19132</strong>) using Java or Bedrock <strong>1.21+</strong>!`;
+      }
+      if (/promo|discount|coupon|christmas|sale|code|25/.test(t)) {
+        return `🎄 Use promo code <strong>CHRISTMAS25</strong> in your cart on <a href="https://store.lycheemc.fun" target="_blank" rel="noopener">store.lycheemc.fun</a> for <strong>25% OFF</strong> any item!`;
+      }
+      if (/rank|store|buy|price|key|shard|card|upi|pay/.test(t)) {
+        return `Ranks start at <strong>₹49</strong> (PREMIUM ₹49, OCEAN ₹99, COCONUT ₹149, TURTLE ₹199, LYCHEE+ ₹249), plus Crate Keys &amp; Shards. Pay via <strong>UPI/FamPay QR</strong> or <strong>Credit/Debit Card</strong> at <a href="https://store.lycheemc.fun" target="_blank" rel="noopener">store.lycheemc.fun</a>!`;
+      }
+      if (/online|player|status|discord|member/.test(t)) {
+        return `Right now there are <strong>${formatInt(live.mc.playersOnline)}</strong> players online on <strong>play.lycheemc.fun</strong> and <strong>${formatInt(live.discord.online)}</strong> active in Discord (${formatInt(live.discord.total)} members).`;
+      }
+      if (/vote|reward|voter/.test(t)) {
+        return `Vote daily on all 5 sites at <a href="/vote">lycheemc.fun/vote</a> to earn Vote Keys, Coins, XP Boosts &amp; climb the Top Voters board!`;
+      }
+      if (/rule|grief|hack|xray|ban|trap/.test(t)) {
+        return `Hacked clients, x-ray, dupes, and exploits are strictly banned. Griefing and TP trapping are allowed in survival! See full rules at <a href="/rules">lycheemc.fun/rules</a>.`;
+      }
+      if (/client|launcher|download|fps|sodium/.test(t)) {
+        return `Download <strong>Lychee Client</strong> (auto Java + Sodium FPS + play.lycheemc.fun pre-pinned) at <a href="https://client.lycheemc.fun" target="_blank" rel="noopener">client.lycheemc.fun</a>!`;
+      }
+      if (/support|help|ticket|staff|bug|refund/.test(t)) {
+        return `Need staff help or billing support? Open a ticket on our <a href="${CFG.discord.url}" target="_blank" rel="noopener">Discord</a> or visit <a href="/support">lycheemc.fun/support</a>.`;
+      }
+      return `I can help with <strong>IP &amp; Port (19132)</strong>, <strong>CHRISTMAS25 (25% off)</strong>, <strong>Store &amp; Cards/UPI</strong>, <strong>Voting</strong>, <strong>Rules</strong>, and <strong>Lychee Client</strong>. Try asking about one of those!`;
+    };
+
+    const sendQ = (text) => {
+      const q = String(text || '').trim();
+      if (!q) return;
+      const uDiv = document.createElement('div');
+      uDiv.className = 'lychee-ai-msg user';
+      uDiv.textContent = q;
+      msgs.appendChild(uDiv);
+      const bDiv = document.createElement('div');
+      bDiv.className = 'lychee-ai-msg bot';
+      bDiv.innerHTML = replyFor(q);
+      msgs.appendChild(bDiv);
+      msgs.scrollTop = msgs.scrollHeight;
+    };
+
+    document.getElementById('lycheeAiFab')?.addEventListener('click', () => toggle());
+    document.getElementById('lycheeAiClose')?.addEventListener('click', () => toggle(false));
+    root.querySelectorAll('[data-ai-q]').forEach(btn => {
+      btn.addEventListener('click', () => sendQ(btn.getAttribute('data-ai-q')));
+    });
+    document.getElementById('lycheeAiForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      sendQ(input.value);
+      input.value = '';
+    });
+  }
+
   injectChrome();
   initChristmasMainEffects();
+  initLycheeAiAssistant();
   updateChromeCounts();
   pollLiveStatus();
   setInterval(pollLiveStatus, CFG.refreshIntervalMs);

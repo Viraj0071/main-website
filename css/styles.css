@@ -2673,6 +2673,173 @@ html[data-theme="dark"] .toast-pill {
   }
 }
 
+/* ============================================================================
+   LYCHEEAI FLOATING ASSISTANT WIDGET
+   ============================================================================ */
+.lychee-ai-root {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.lychee-ai-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: var(--r-full);
+  border: var(--border);
+  background: linear-gradient(135deg, #D92638, #15803D);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 900;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.lychee-ai-fab:hover {
+  transform: translate(-2px, -2px);
+}
+
+.lychee-ai-panel {
+  display: none;
+  width: min(350px, calc(100vw - 28px));
+  background: #14211d;
+  border: var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.lychee-ai-panel.open {
+  display: flex;
+}
+
+.lychee-ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(90deg, #b91c1c, #15803d);
+  color: #FFFFFF;
+  border-bottom: var(--border);
+}
+
+.lychee-ai-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.lychee-ai-close {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lychee-ai-msgs {
+  padding: 12px;
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lychee-ai-msg {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12.8px;
+  line-height: 1.45;
+  max-width: 90%;
+}
+
+.lychee-ai-msg.bot {
+  align-self: flex-start;
+  background: #1c2e28;
+  color: #f1faf6;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lychee-ai-msg.bot a {
+  color: #facc15;
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.lychee-ai-msg.user {
+  align-self: flex-end;
+  background: #D92638;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.lychee-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+
+.lychee-ai-chip {
+  background: #0c1412;
+  color: #c7ddd4;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--r-full);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lychee-ai-chip:hover {
+  background: #facc15;
+  color: #0f291e;
+}
+
+.lychee-ai-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0f1a17;
+}
+
+.lychee-ai-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 12.5px;
+}
+
+.lychee-ai-form button {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #facc15;
+  color: #0f291e;
+  font-weight: 900;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
 
 /* Ensure inputs & vote cards stay dark-themed */
 input, select, textarea { background: #0c1412 !important; color: var(--ink) !important; }
