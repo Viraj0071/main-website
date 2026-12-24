@@ -5,7 +5,7 @@ window.LYCHEEMC_CONFIG = {
   serverName: 'LycheeMC',
   tagline: 'Season 3 Begins',
   ip: 'play.lycheemc.fun',
-  port: 20006,
+  port: 19132,
   srvTargetFallback: 'paid12.skilloraclouds.com',
   versionLabel: '1.21+',
   region: 'India Primary Node',
@@ -109,7 +109,7 @@ window.LYCHEEMC_CONFIG = {
     },
     {
       q: 'How do I connect to play.lycheemc.fun?',
-      a: 'Open Minecraft 1.21+ (up to 26.2), head to Multiplayer, and connect with play.lycheemc.fun (direct port 20006 — play.lycheemc.fun:20006). Both direct domain and port 20006 work seamlessly!'
+      a: 'Open Minecraft 1.21+ (up to 26.2), head to Multiplayer, and connect with play.lycheemc.fun (direct port 19132 — play.lycheemc.fun:19132). Both direct domain and port 19132 work seamlessly!'
     },
     {
       q: 'Is griefing or TP trapping allowed?',

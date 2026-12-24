@@ -9,7 +9,7 @@
 [![Website](https://img.shields.io/badge/Website-www.lycheemc.fun-E11D48?style=flat-square)](https://www.lycheemc.fun)
 [![Client](https://img.shields.io/badge/Client-client.lycheemc.fun-171A23?style=flat-square)](https://client.lycheemc.fun)
 [![Store](https://img.shields.io/badge/Store-store.lycheemc.fun-171A23?style=flat-square)](https://store.lycheemc.fun)
-[![Server](https://img.shields.io/badge/Play-play.lycheemc.fun%3A20006-10B981?style=flat-square)](https://www.lycheemc.fun)
+[![Server](https://img.shields.io/badge/Play-play.lycheemc.fun%3A19132-10B981?style=flat-square)](https://www.lycheemc.fun)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat-square)](https://discord.gg/tW4gKD4Brv)
 
 [**Visit Website**](https://www.lycheemc.fun) &middot; [**Download Lychee Client**](https://client.lycheemc.fun) &middot; [**Open Store**](https://store.lycheemc.fun) &middot; [**Discord**](https://discord.gg/tW4gKD4Brv)
@@ -31,7 +31,7 @@
 | Field | Value |
 | :--- | :--- |
 | **Java Address** | `play.lycheemc.fun` |
-| **Direct Port** | `20006` (`play.lycheemc.fun:20006`) |
+| **Direct Port** | `19132` (`play.lycheemc.fun:19132`) |
 | **Supported Versions** | Minecraft `1.21+` |
 | **Recommended Launcher** | [Lychee Client](https://client.lycheemc.fun) (Windows x64 &amp; Android) |
 
