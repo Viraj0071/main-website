@@ -26,7 +26,8 @@ window.LYCHEEMC_CONFIG = {
     support: '/support',
     terms: '/terms',
     privacy: '/privacy',
-    store: 'https://store.lycheemc.fun'
+    store: 'https://store.lycheemc.fun',
+    client: 'https://client.lycheemc.fun'
   },
 
   // Optional live backend integration endpoints:
