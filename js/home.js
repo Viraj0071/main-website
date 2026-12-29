@@ -1,13 +1,13 @@
 /* ============================================================================
-   LYCHEEMC HOMEPAGE SCRIPT (index.html only)
+   GLOWCRYSTAL HOMEPAGE SCRIPT (index.html only)
    ============================================================================ */
 (function () {
-  const CFG = window.LYCHEEMC_CONFIG;
-  const SHARED = window.LYCHEEMC_SHARED;
-  const STATS = window.LYCHEEMC_STATS;
+  const CFG = window.GLOWCRYSTAL_CONFIG;
+  const SHARED = window.GLOWCRYSTAL_SHARED;
+  const STATS = window.GLOWCRYSTAL_STATS;
 
   const GALLERY_SLIDES = [
-    { id: 1, title: 'Lychee Crate Plaza', image: 'assets/gallery/crate-plaza.jpg', desc: 'Spin Arcane, Matrix, and Monthly Crate Keys under glowing sakura blossoms right in the heart of Season 3 Spawn.' },
+    { id: 1, title: 'GlowCrystal Crate Plaza', image: 'assets/gallery/crate-plaza.jpg', desc: 'Spin Arcane, Matrix, and Monthly Crate Keys under glowing sakura blossoms right in the heart of Season 3 Spawn.' },
     { id: 2, title: 'Cherry Blossom Spawn Hub', image: 'assets/gallery/spawn-hub.jpg', desc: 'Explore cozy player shops, starter quests, and bustling market stalls along the turquoise spawn canal.' },
     { id: 3, title: 'Season 3 Adventure Arena', image: 'assets/gallery/adventure-arena.jpg', desc: 'Test your 1.21+ PvP skills, earn MCTiers rankings, and duel friends in the bright sunny colosseum.' }
   ];
@@ -62,14 +62,7 @@
     const slide = GALLERY_SLIDES[galleryIndex % GALLERY_SLIDES.length];
     const imgEl = document.getElementById('gallerySlideImg');
     const titleEl = document.getElementById('gallerySlideTitle');
-    if (imgEl) {
-      imgEl.classList.add('is-switching');
-      setTimeout(() => {
-        imgEl.src = slide.image;
-        imgEl.alt = slide.title;
-        imgEl.classList.remove('is-switching');
-      }, 110);
-    }
+    if (imgEl) { imgEl.src = slide.image; imgEl.alt = slide.title; }
     if (titleEl) titleEl.textContent = slide.title;
     document.querySelectorAll('.gallery-dot').forEach((dot, idx) => {
       dot.classList.toggle('active', idx === galleryIndex);
@@ -136,7 +129,7 @@
     if (el('heroIpMeta')) el('heroIpMeta').textContent = `SERVER IP \u2022 ${mc.online ? 'ONLINE' : 'CHECKING'} (${mcDisplay}/${SHARED.formatInt(mc.maxPlayers)})`;
     if (el('dcWidgetOnline')) el('dcWidgetOnline').textContent = dcOnDisplay;
     if (el('dcWidgetTotal')) el('dcWidgetTotal').textContent = dcTotDisplay;
-    if (el('dcGuildName')) el('dcGuildName').textContent = dc.guildName || 'LycheeMC';
+    if (el('dcGuildName')) el('dcGuildName').textContent = dc.guildName || 'GlowCrystal';
     if (el('dcExtraCount')) el('dcExtraCount').textContent = dc.total > 3 ? `+${SHARED.formatInt(dc.total - 3)} community members` : 'Live Discord community';
 
     const dcIcon = el('dcGuildIcon');
@@ -229,47 +222,6 @@
 
     document.getElementById('heroPlayBtn')?.addEventListener('click', SHARED.openPlayModal);
     document.getElementById('soonPlayModalBtn')?.addEventListener('click', SHARED.openPlayModal);
-
-    const clientTabs = document.querySelectorAll('.client-tab-btn');
-    const clientDlBtn = document.getElementById('clientPromoDownloadBtn');
-    const clientDlLabel = document.getElementById('clientPromoDownloadLabel');
-    const clientMeta = document.getElementById('clientPromoMeta');
-    clientTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        clientTabs.forEach(t => {
-          const active = t === tab;
-          t.classList.toggle('active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        if (clientDlBtn && tab.dataset.clientUrl) clientDlBtn.href = tab.dataset.clientUrl;
-        if (clientDlLabel && tab.dataset.clientLabel) clientDlLabel.textContent = tab.dataset.clientLabel;
-        if (clientMeta && tab.dataset.clientMeta) clientMeta.innerHTML = tab.dataset.clientMeta;
-      });
-    });
-
-    const profBtns = document.querySelectorAll('.client-prof-btn');
-    const previewStage = document.getElementById('clientPreviewStage');
-    const previewJvm = document.getElementById('clientPreviewJvm');
-    const previewName = document.getElementById('clientPreviewName');
-    const previewNote = document.getElementById('clientPreviewNote');
-    profBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        profBtns.forEach(b => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        if (previewStage) {
-          previewStage.classList.add('is-switching');
-          setTimeout(() => {
-            if (previewJvm && btn.dataset.profJvm) previewJvm.innerHTML = btn.dataset.profJvm;
-            if (previewName && btn.dataset.profName) previewName.textContent = btn.dataset.profName;
-            if (previewNote && btn.dataset.profNote) previewNote.textContent = btn.dataset.profNote;
-            previewStage.classList.remove('is-switching');
-          }, 120);
-        }
-      });
-    });
   }
 
   initStaticSections();

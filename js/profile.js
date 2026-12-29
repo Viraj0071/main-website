@@ -1,10 +1,10 @@
 /* ============================================================================
-   LYCHEEMC PLAYER PROFILE & BATTLE CARD COMPARE SCRIPT (profile.html only)
+   GLOWCRYSTAL PLAYER PROFILE & BATTLE CARD COMPARE SCRIPT (profile.html only)
    ============================================================================ */
 (function () {
-  const CFG = window.LYCHEEMC_CONFIG;
-  const SHARED = window.LYCHEEMC_SHARED;
-  const STATS = window.LYCHEEMC_STATS;
+  const CFG = window.GLOWCRYSTAL_CONFIG;
+  const SHARED = window.GLOWCRYSTAL_SHARED;
+  const STATS = window.GLOWCRYSTAL_STATS;
 
   const params = new URLSearchParams(window.location.search);
   const requestedIgn = (params.get('ign') || '').trim();
@@ -20,7 +20,7 @@
       hasPluginStats: false,
       money: null, kills: null, deaths: null, mob_kills: null, points: null, server_rank: 'MINECRAFT PLAYER',
       playtime_minutes: null, blocks_mined: null, blocks_placed: null, player_level: null, votes_total: 0,
-      world: 'play.lycheemc.fun', first_join: 'Not Synced', is_online: false, rank: '—'
+      world: 'play.glowcrystal.fun', first_join: 'Not Synced', is_online: false, rank: '—'
     };
   }
 
@@ -29,7 +29,7 @@
     const mount = document.getElementById('profileMount');
     if (!mount) return;
     if (!found) {
-      document.title = 'Player Lookup • LycheeMC Profile';
+      document.title = 'Player Lookup • GlowCrystal Profile';
       mount.innerHTML = `
         <a href="${CFG.pages.leaderboard}" class="page-back-link">&larr; Back to Leaderboard</a>
         <div class="neo-card" style="padding:36px 26px; text-align:center; background:#FFFFFF;">
@@ -52,7 +52,7 @@
       return;
     }
 
-    document.title = `${found.username} • LycheeMC Profile`;
+    document.title = `${found.username} • GlowCrystal Profile`;
     const quickChips = STATS.statsState.players.slice(0, 9);
 
     mount.innerHTML = `
@@ -157,11 +157,11 @@
       </div>
       ${pB ? `
         <div class="vs-header-grid">
-          <div>${STATS.safeHelmImg(pA.username, pA.username, 'legend-avatar')}<div style="font-weight:900; font-size:18px;">${SHARED.esc(pA.username)}</div><div style="font-size:12px; font-weight:800; color:var(--lychee-berry);">${winsA}W &bull; ${pctA}%</div></div>
+          <div>${STATS.safeHelmImg(pA.username, pA.username, 'legend-avatar')}<div style="font-weight:900; font-size:18px;">${SHARED.esc(pA.username)}</div><div style="font-size:12px; font-weight:800; color:var(--glowcrystal-berry);">${winsA}W &bull; ${pctA}%</div></div>
           <div class="vs-badge">VS</div>
           <div>${STATS.safeHelmImg(pB.username, pB.username, 'legend-avatar')}<div style="font-weight:900; font-size:18px;">${SHARED.esc(pB.username)}</div><div style="font-size:12px; font-weight:800; color:var(--ink-soft);">${winsB}W &bull; ${100 - pctA}%</div></div>
         </div>
-        <div class="ratio-bar"><div style="width:${pctA}%; background:var(--candy-mint);"></div><div style="width:${100 - pctA}%; background:var(--lychee-pink);"></div></div>
+        <div class="ratio-bar"><div style="width:${pctA}%; background:var(--candy-mint);"></div><div style="width:${100 - pctA}%; background:var(--glowcrystal-pink);"></div></div>
         <div>
           ${rows.map(([label, vA, vB, dA, dB, low]) => {
             const cmp = STATS.hasStat(vA) && STATS.hasStat(vB) && Number(vA) !== Number(vB);
@@ -200,7 +200,7 @@
     ctx.fillRect(0, 0, canvas.width, 96);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 34px Lexend, sans-serif';
-    ctx.fillText(`LYCHEEMC BATTLE CARD: ${pA.username} VS ${pB.username}`, 34, 60);
+    ctx.fillText(`GLOWCRYSTAL BATTLE CARD: ${pA.username} VS ${pB.username}`, 34, 60);
     ctx.font = 'bold 20px Lexend, sans-serif';
     rows.forEach(([label, , , dA, dB], idx) => {
       const y = 148 + idx * 46;
@@ -216,7 +216,7 @@
     });
     const a = document.createElement('a');
     a.href = canvas.toDataURL('image/png');
-    a.download = `lycheemc-vs-${pA.username}-${pB.username}.png`;
+    a.download = `glowcrystal-vs-${pA.username}-${pB.username}.png`;
     a.click();
     SHARED.showToast('Downloaded Battle Card PNG!');
   }

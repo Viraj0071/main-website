@@ -1,9 +1,9 @@
 /* ============================================================================
-   LYCHEEMC SUPPORT HUB SCRIPT (support.html only)
+   GLOWCRYSTAL SUPPORT HUB SCRIPT (support.html only)
    ============================================================================ */
 (function () {
-  const CFG = window.LYCHEEMC_CONFIG;
-  const SHARED = window.LYCHEEMC_SHARED;
+  const CFG = window.GLOWCRYSTAL_CONFIG;
+  const SHARED = window.GLOWCRYSTAL_SHARED;
 
   document.getElementById('supportCopyCard')?.addEventListener('click', () => {
     SHARED.copyText(`${CFG.ip}:${CFG.port}`, `Copied ${CFG.ip}:${CFG.port}!`);
@@ -36,7 +36,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               embeds: [{
-                title: `LycheeMC Support: ${payload.subject}`,
+                title: `GlowCrystal Support: ${payload.subject}`,
                 color: 16723547,
                 fields: [
                   { name: 'Minecraft IGN', value: payload.ign, inline: true },
@@ -54,7 +54,7 @@
         } catch (_) {}
       }
 
-      const summary = `[LycheeMC ${payload.subject}] IGN: ${payload.ign} | Discord: ${payload.discord} | Email: ${payload.email} | Message: ${payload.message}`;
+      const summary = `[GlowCrystal ${payload.subject}] IGN: ${payload.ign} | Discord: ${payload.discord} | Email: ${payload.email} | Message: ${payload.message}`;
       SHARED.copyText(summary, 'Ticket summary copied! Paste into Discord #tickets.');
       statusEl.style.color = '#15803D';
       statusEl.textContent = 'Ticket formatted & copied! Paste in Discord support or wait for staff.';

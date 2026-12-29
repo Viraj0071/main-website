@@ -1,10 +1,10 @@
 /* ============================================================================
-   LYCHEEMC WEBSITE CONFIGURATION (LIGHTWEIGHT SHARED CONFIG)
+   GLOWCRYSTAL WEBSITE CONFIGURATION (LIGHTWEIGHT SHARED CONFIG)
    ============================================================================ */
-window.LYCHEEMC_CONFIG = {
-  serverName: 'LycheeMC',
+window.GLOWCRYSTAL_CONFIG = {
+  serverName: 'GlowCrystal',
   tagline: 'Season 3 Begins',
-  ip: 'play.lycheemc.fun',
+  ip: 'play.glowcrystal.fun',
   port: 19132,
   srvTargetFallback: 'paid12.skilloraclouds.com',
   versionLabel: '1.21+',
@@ -26,8 +26,8 @@ window.LYCHEEMC_CONFIG = {
     support: '/support',
     terms: '/terms',
     privacy: '/privacy',
-    store: 'https://store.lycheemc.fun',
-    client: 'https://client.lycheemc.fun'
+    store: 'https://store.glowcrystal.fun',
+    client: 'https://client.glowcrystal.fun'
   },
 
   // Optional live backend integration endpoints:
@@ -43,9 +43,9 @@ window.LYCHEEMC_CONFIG = {
       id: 'vote-1',
       label: 'Vote 1',
       siteName: 'MC-Servers.gg',
-      url: 'https://mc-servers.gg/server/lycheemc',
+      url: 'https://mc-servers.gg/server/glowcrystal',
       reward: '+1 Vote Key & +250 Coins',
-      desc: 'Vote daily on MC-Servers.gg to support LycheeMC!'
+      desc: 'Vote daily on MC-Servers.gg to support GlowCrystal!'
     },
     {
       id: 'vote-2',
@@ -53,7 +53,7 @@ window.LYCHEEMC_CONFIG = {
       siteName: 'MinecraftServers.org',
       url: 'https://minecraftservers.org/server/697026',
       reward: '+1 Vote Key & XP Boost',
-      desc: 'Vote daily on MinecraftServers.org to support LycheeMC!'
+      desc: 'Vote daily on MinecraftServers.org to support GlowCrystal!'
     },
     {
       id: 'vote-3',
@@ -75,7 +75,7 @@ window.LYCHEEMC_CONFIG = {
       id: 'vote-5',
       label: 'Vote 5',
       siteName: 'MineRank.com',
-      url: 'https://www.minerank.com/lycheemc',
+      url: 'https://www.minerank.com/glowcrystal',
       reward: '+1 Vote Key & Lucky Crate',
       desc: 'Vote daily on MineRank to support Season 3!'
     }
@@ -104,16 +104,16 @@ window.LYCHEEMC_CONFIG = {
 
   faq: [
     {
-      q: 'What is LycheeMC?',
-      a: 'LycheeMC is a light, lively, and competitive Minecraft 1.21+ Survival & Economy network based in India, featuring player-driven shops, custom crates, hourly KeyAll events, survival raiding/TP trapping, and PvP tiers.'
+      q: 'What is GlowCrystal?',
+      a: 'GlowCrystal is a light, lively, and competitive Minecraft 1.21+ Survival & Economy network based in India, featuring player-driven shops, custom crates, hourly KeyAll events, survival raiding/TP trapping, and PvP tiers.'
     },
     {
-      q: 'How do I connect to play.lycheemc.fun?',
-      a: 'Open Minecraft 1.21+ (up to 26.2), head to Multiplayer, and connect with play.lycheemc.fun (direct port 19132 — play.lycheemc.fun:19132). Both direct domain and port 19132 work seamlessly!'
+      q: 'How do I connect to play.glowcrystal.fun?',
+      a: 'Open Minecraft 1.21+ (up to 26.2), head to Multiplayer, and connect with play.glowcrystal.fun (direct port 19132 — play.glowcrystal.fun:19132). Both direct domain and port 19132 work seamlessly!'
     },
     {
       q: 'Is griefing or TP trapping allowed?',
-      a: 'Yes! Griefing, raiding bases, and TP trapping are allowed in survival on LycheeMC. Hide your stash well, trust carefully, and never use hacked clients or server exploits.'
+      a: 'Yes! Griefing, raiding bases, and TP trapping are allowed in survival on GlowCrystal. Hide your stash well, trust carefully, and never use hacked clients or server exploits.'
     }
   ],
 

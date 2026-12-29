@@ -1,9 +1,9 @@
 /* ============================================================================
-   LYCHEEMC LEADERBOARD SCRIPT (leaderboard.html only)
+   GLOWCRYSTAL LEADERBOARD SCRIPT (leaderboard.html only)
    ============================================================================ */
 (function () {
-  const SHARED = window.LYCHEEMC_SHARED;
-  const STATS = window.LYCHEEMC_STATS;
+  const SHARED = window.GLOWCRYSTAL_SHARED;
+  const STATS = window.GLOWCRYSTAL_STATS;
 
   const state = {
     selectedMetricKey: 'players',
@@ -82,7 +82,7 @@
           <div class="pill-badge pill-pink" style="margin-bottom:8px;">ZERO FAKE STATS</div>
           <div style="font-size:20px; font-weight:900; text-transform:uppercase;">Podium Waiting for Live Players</div>
           <p style="font-size:14px; font-weight:600; color:var(--ink-soft); margin-top:6px;">
-            Only real players online on <strong>play.lycheemc.fun</strong>, live voters, or players synced from your Paper stats endpoint appear here.
+            Only real players online on <strong>play.glowcrystal.fun</strong>, live voters, or players synced from your Paper stats endpoint appear here.
           </p>
         </div>
       `;
@@ -94,7 +94,7 @@
         <div class="pill-badge ${badgeClass}" style="margin-bottom:10px;">${badgeLabel}</div>
         ${STATS.safeHelmImg(p.username, p.username, 'legend-avatar')}
         <div style="font-weight:900; font-size:${placeClass === 'first' ? '22px' : '19px'};">${SHARED.esc(p.username)}</div>
-        <div style="font-size:13px; font-weight:800; color:${placeClass === 'first' ? 'var(--lychee-berry)' : 'var(--ink-soft)'}; margin-top:4px;">
+        <div style="font-size:13px; font-weight:800; color:${placeClass === 'first' ? 'var(--glowcrystal-berry)' : 'var(--ink-soft)'}; margin-top:4px;">
           ${p.hasPluginStats ? `${STATS.formatCompact(p.score)} Score &bull; Lvl ${p.player_level ?? '—'}` : `${p.is_online ? 'ONLINE NOW' : SHARED.esc(p.server_rank)} &bull; ${SHARED.formatInt(p.votes_total || 0)} Votes`}
         </div>
       </a>`;
@@ -153,14 +153,14 @@
                     <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted);">${SHARED.esc(p.server_rank)}${STATS.hasStat(p.player_level) ? ` &bull; Lvl ${p.player_level}` : ''}</div>
                   </div>
                 </div>
-                <div style="font-weight:900; color:var(--lychee-berry);">${SHARED.esc(primaryVal(p))}</div>
+                <div style="font-weight:900; color:var(--glowcrystal-berry);">${SHARED.esc(primaryVal(p))}</div>
                 <div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtCurrencyOrDash(p.money)}</div>
                 <div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtIntOrDash(p.kills)}</div>
                 <div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtPlaytimeOrDash(p.playtime_minutes)}</div>
                 ${state.showFarming ? `<div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtIntOrDash(p.farming_wins)}</div><div class="lb-col-hide-sm" style="font-weight:700;">${STATS.fmtIntOrDash(p.farming_points)}</div>` : ''}
               </a>`)
             .join('')
-        : `<div class="neo-card" style="padding:28px; text-align:center; font-weight:800;">No live players recorded yet. No fake or placeholder stats are displayed — connect a Minecraft stats API in js/config.js, vote on Vote page, or join play.lycheemc.fun!</div>`;
+        : `<div class="neo-card" style="padding:28px; text-align:center; font-weight:800;">No live players recorded yet. No fake or placeholder stats are displayed — connect a Minecraft stats API in js/config.js, vote on Vote page, or join play.glowcrystal.fun!</div>`;
     }
 
     document.getElementById('lbPageInfo').textContent = `Page ${state.page} of ${totalPages}`;

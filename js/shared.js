@@ -1,9 +1,9 @@
 /* ============================================================================
-   LYCHEEMC SHARED LAYOUT, HEADER/FOOTER, LIVE COUNTS & UTILITIES
+   GLOWCRYSTAL SHARED LAYOUT, HEADER/FOOTER, LIVE COUNTS & UTILITIES
    Loaded by every main website page (~8KB). Heavy page modules are split out.
    ============================================================================ */
 (function () {
-  const CFG = window.LYCHEEMC_CONFIG;
+  const CFG = window.GLOWCRYSTAL_CONFIG;
 
   const live = {
     mc: {
@@ -12,7 +12,7 @@
       playersOnline: 0,
       maxPlayers: 2026,
       version: CFG.versionLabel,
-      motd: 'LycheeMC [1.21-26.2] • SEASON 3 BEGINS',
+      motd: 'GlowCrystal [1.21-26.2] • SEASON 3 BEGINS',
       onlinePlayers: [],
       source: 'connecting'
     },
@@ -20,7 +20,7 @@
       loading: true,
       online: 0,
       total: 0,
-      guildName: 'LycheeMC - S3 Launched!',
+      guildName: 'GlowCrystal - S3 Launched!',
       iconUrl: 'assets/branding/logo-badge.png',
       source: 'connecting'
     }
@@ -119,8 +119,8 @@
             <div class="nav-bar-full">
               <div style="display:flex; align-items:center; gap:12px;">
                 <a href="${P.home}" class="nav-brand">
-                  <img src="assets/branding/logo.png" alt="LycheeMC Logo">
-                  <span class="nav-brand-text">LYCHEEMC</span>
+                  <img src="assets/branding/logo.png" alt="GlowCrystal Logo">
+                  <span class="nav-brand-text">GLOWCRYSTAL</span>
                 </a>
                 <div class="nav-live-pill" id="navLivePill" title="Players Online Now">
                   <span class="pulse-dot green"></span>
@@ -153,7 +153,7 @@
             </div>
             <div class="xmas-main-lights" id="xmasMainLights" aria-hidden="true"></div>
             <a href="${P.store}" class="xmas-promo-strip">
-              <span>🎄 <strong>CHRISTMAS SALE:</strong> Use code <code>CHRISTMAS25</code> for <strong>25% OFF</strong> on <strong>store.lycheemc.fun</strong> &rarr;</span>
+              <span>🎄 <strong>CHRISTMAS SALE:</strong> Use code <code>CHRISTMAS25</code> for <strong>25% OFF</strong> on <strong>store.glowcrystal.fun</strong> &rarr;</span>
             </a>
           </div>
         </header>
@@ -163,7 +163,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
           <div style="margin-bottom:18px; text-align:center;">
-            <img src="assets/branding/logo.png" alt="LycheeMC" style="width:86px; height:86px; margin:0 auto; filter:drop-shadow(3px 3px 0 #2A0820);">
+            <img src="assets/branding/logo.png" alt="GlowCrystal" style="width:86px; height:86px; margin:0 auto; filter:drop-shadow(3px 3px 0 #2A0820);">
           </div>
           <div class="nav-overlay-stack">
             <a href="${P.home}" class="nav-overlay-item ${active === 'home' ? 'active' : ''}"><span>Home</span><span>&rarr;</span></a>
@@ -172,7 +172,7 @@
             <a href="${P.vote}" class="nav-overlay-item ${active === 'vote' ? 'active' : ''}"><span>Vote</span><span>&rarr;</span></a>
             <a href="${P.rules}" class="nav-overlay-item ${active === 'rules' ? 'active' : ''}"><span>Rules</span><span>&rarr;</span></a>
             <a href="${P.support}" class="nav-overlay-item ${active === 'support' ? 'active' : ''}"><span>Support</span><span>&rarr;</span></a>
-            <a href="${P.client}" target="_blank" rel="noopener noreferrer" class="nav-overlay-item"><span>Lychee Client</span><span>&nearr;</span></a>
+            <a href="${P.client}" target="_blank" rel="noopener noreferrer" class="nav-overlay-item"><span>GlowCrystal Client</span><span>&nearr;</span></a>
             <a href="${P.store}" class="nav-overlay-item store-highlight"><span>The Store</span><span>&rarr;</span></a>
           </div>
         </div>
@@ -187,23 +187,23 @@
             <div class="footer-grid">
               <div>
                 <a href="${P.home}" style="display:inline-flex; align-items:center; gap:12px;">
-                  <img src="assets/branding/logo.png" alt="LycheeMC Logo" style="width:58px; height:58px; filter:drop-shadow(2px 2px 0 #2A0820);">
+                  <img src="assets/branding/logo.png" alt="GlowCrystal Logo" style="width:58px; height:58px; filter:drop-shadow(2px 2px 0 #2A0820);">
                   <div>
-                    <div style="font-weight:900; font-size:22px; letter-spacing:-0.02em;">LYCHEEMC</div>
-                    <div class="mono" style="font-size:12px; font-weight:700; color:var(--lychee-berry);">${CFG.ip} &bull; Port ${CFG.port}</div>
+                    <div style="font-weight:900; font-size:22px; letter-spacing:-0.02em;">GLOWCRYSTAL</div>
+                    <div class="mono" style="font-size:12px; font-weight:700; color:var(--glowcrystal-berry);">${CFG.ip} &bull; Port ${CFG.port}</div>
                   </div>
                 </a>
                 <p style="margin-top:12px; max-width:390px; color:var(--ink-soft); font-weight:600; font-size:14.5px;">
                   The sweetest Minecraft 1.21+ survival &amp; economy adventure. Built for fun, community events, raiding, custom crates, and fair play across India &amp; Asia.
                 </p>
                 <div class="social-squares">
-                  <a href="${CFG.discord.url}" target="_blank" rel="noopener noreferrer" class="social-square" title="Join LycheeMC Discord" aria-label="Discord">
+                  <a href="${CFG.discord.url}" target="_blank" rel="noopener noreferrer" class="social-square" title="Join GlowCrystal Discord" aria-label="Discord">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
                   </a>
-                  <a href="${P.vote}" class="social-square" title="Vote for LycheeMC" aria-label="Vote">
+                  <a href="${P.vote}" class="social-square" title="Vote for GlowCrystal" aria-label="Vote">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   </a>
-                  <a href="${P.store}" class="social-square" title="LycheeMC Store" aria-label="Store">
+                  <a href="${P.store}" class="social-square" title="GlowCrystal Store" aria-label="Store">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                   </a>
                 </div>
@@ -235,7 +235,7 @@
                 <span class="pulse-dot red"></span>
                 <span>ACTIVE PLAYERS RIGHT NOW: <strong id="footerLivePlayers">--</strong> MC &bull; <strong id="footerLiveDiscord">--</strong> DISCORD</span>
               </div>
-              <div>&copy; 2026 LYCHEEMC NETWORK. NOT AN OFFICIAL MINECRAFT PRODUCT.</div>
+              <div>&copy; 2026 GLOWCRYSTAL NETWORK. NOT AN OFFICIAL MINECRAFT PRODUCT.</div>
             </div>
           </div>
         </footer>
@@ -408,7 +408,7 @@
             playersOnline: Number(data.players?.online ?? 0),
             maxPlayers: Number(data.players?.max ?? 2026),
             version: data.version?.name_clean || CFG.versionLabel,
-            motd: data.motd?.clean || 'LycheeMC Season 3',
+            motd: data.motd?.clean || 'GlowCrystal Season 3',
             onlinePlayers: list,
             source: 'mcstatus.io'
           };
@@ -424,7 +424,7 @@
             playersOnline: Number(data.players?.online ?? 0),
             maxPlayers: Number(data.players?.max ?? 2026),
             version: data.version || CFG.versionLabel,
-            motd: Array.isArray(data.motd?.clean) ? data.motd.clean.join(' ') : 'LycheeMC Season 3',
+            motd: Array.isArray(data.motd?.clean) ? data.motd.clean.join(' ') : 'GlowCrystal Season 3',
             onlinePlayers: list,
             source: 'mcsrvstat.us'
           };
@@ -451,7 +451,7 @@
         loading: false,
         online: Number(data.approximate_presence_count ?? data.profile?.online_count ?? 0),
         total: Number(data.approximate_member_count ?? data.profile?.member_count ?? 0),
-        guildName: guild.name || 'LycheeMC Discord',
+        guildName: guild.name || 'GlowCrystal Discord',
         iconUrl,
         source: 'discord.com'
       };
@@ -531,49 +531,49 @@
     }
   }
 
-  function initLycheeAiAssistant() {
-    if (document.getElementById('lycheeAiRoot')) return;
+  function initGlowCrystalAiAssistant() {
+    if (document.getElementById('glowcrystalAiRoot')) return;
     const root = document.createElement('div');
-    root.id = 'lycheeAiRoot';
-    root.className = 'lychee-ai-root';
+    root.id = 'glowcrystalAiRoot';
+    root.className = 'glowcrystal-ai-root';
     root.innerHTML = `
-      <div class="lychee-ai-panel" id="lycheeAiPanel" aria-hidden="true">
-        <div class="lychee-ai-head">
+      <div class="glowcrystal-ai-panel" id="glowcrystalAiPanel" aria-hidden="true">
+        <div class="glowcrystal-ai-head">
           <div style="display:flex; align-items:center; gap:10px;">
-            <span class="lychee-ai-avatar">🎄</span>
+            <span class="glowcrystal-ai-avatar">🎄</span>
             <div>
-              <div style="font-weight:900; font-size:14px;">LycheeAI Assistant</div>
-              <div style="font-size:11px; opacity:.85;">Online &bull; Ask anything about LycheeMC</div>
+              <div style="font-weight:900; font-size:14px;">GlowCrystalAI Assistant</div>
+              <div style="font-size:11px; opacity:.85;">Online &bull; Ask anything about GlowCrystal</div>
             </div>
           </div>
-          <button type="button" class="lychee-ai-close" id="lycheeAiClose" aria-label="Close AI Assistant">&times;</button>
+          <button type="button" class="glowcrystal-ai-close" id="glowcrystalAiClose" aria-label="Close AI Assistant">&times;</button>
         </div>
-        <div class="lychee-ai-msgs" id="lycheeAiMsgs">
-          <div class="lychee-ai-msg bot">
-            Hey! 👋 I'm <strong>LycheeAI</strong>. Ask me about server IP/port, ranks, <strong>CHRISTMAS25</strong> promo, voting, rules, or live players!
+        <div class="glowcrystal-ai-msgs" id="glowcrystalAiMsgs">
+          <div class="glowcrystal-ai-msg bot">
+            Hey! 👋 I'm <strong>GlowCrystalAI</strong>. Ask me about server IP/port, ranks, <strong>CHRISTMAS25</strong> promo, voting, rules, or live players!
           </div>
         </div>
-        <div class="lychee-ai-chips">
-          <button type="button" class="lychee-ai-chip" data-ai-q="How do I join?">How to join?</button>
-          <button type="button" class="lychee-ai-chip" data-ai-q="Any promo code?">Promo code</button>
-          <button type="button" class="lychee-ai-chip" data-ai-q="What ranks are in the store?">Ranks &amp; Store</button>
-          <button type="button" class="lychee-ai-chip" data-ai-q="How many players are online?">Players online</button>
+        <div class="glowcrystal-ai-chips">
+          <button type="button" class="glowcrystal-ai-chip" data-ai-q="How do I join?">How to join?</button>
+          <button type="button" class="glowcrystal-ai-chip" data-ai-q="Any promo code?">Promo code</button>
+          <button type="button" class="glowcrystal-ai-chip" data-ai-q="What ranks are in the store?">Ranks &amp; Store</button>
+          <button type="button" class="glowcrystal-ai-chip" data-ai-q="How many players are online?">Players online</button>
         </div>
-        <form class="lychee-ai-form" id="lycheeAiForm">
-          <input type="text" id="lycheeAiInput" placeholder="Ask LycheeAI..." autocomplete="off" required>
+        <form class="glowcrystal-ai-form" id="glowcrystalAiForm">
+          <input type="text" id="glowcrystalAiInput" placeholder="Ask GlowCrystalAI..." autocomplete="off" required>
           <button type="submit">Send</button>
         </form>
       </div>
-      <button type="button" class="lychee-ai-fab" id="lycheeAiFab" aria-label="Open LycheeAI Assistant">
+      <button type="button" class="glowcrystal-ai-fab" id="glowcrystalAiFab" aria-label="Open GlowCrystalAI Assistant">
         <span>🤖</span>
-        <span>Ask LycheeAI</span>
+        <span>Ask GlowCrystalAI</span>
       </button>
     `;
     document.body.appendChild(root);
 
-    const panel = document.getElementById('lycheeAiPanel');
-    const msgs = document.getElementById('lycheeAiMsgs');
-    const input = document.getElementById('lycheeAiInput');
+    const panel = document.getElementById('glowcrystalAiPanel');
+    const msgs = document.getElementById('glowcrystalAiMsgs');
+    const input = document.getElementById('glowcrystalAiInput');
     const toggle = (open) => {
       const next = typeof open === 'boolean' ? open : !panel.classList.contains('open');
       panel.classList.toggle('open', next);
@@ -584,52 +584,52 @@
     const replyFor = (q) => {
       const t = q.toLowerCase();
       if (/ip|join|connect|port|bedrock|java|version|server/.test(t)) {
-        return `Connect on <strong>play.lycheemc.fun</strong> (Port <strong>19132</strong>) using Java or Bedrock <strong>1.21+</strong>!`;
+        return `Connect on <strong>play.glowcrystal.fun</strong> (Port <strong>19132</strong>) using Java or Bedrock <strong>1.21+</strong>!`;
       }
       if (/promo|discount|coupon|christmas|sale|code|25/.test(t)) {
-        return `🎄 Use promo code <strong>CHRISTMAS25</strong> in your cart on <a href="https://store.lycheemc.fun" target="_blank" rel="noopener">store.lycheemc.fun</a> for <strong>25% OFF</strong> any item!`;
+        return `🎄 Use promo code <strong>CHRISTMAS25</strong> in your cart on <a href="https://store.glowcrystal.fun" target="_blank" rel="noopener">store.glowcrystal.fun</a> for <strong>25% OFF</strong> any item!`;
       }
       if (/rank|store|buy|price|key|shard|card|upi|pay/.test(t)) {
-        return `Ranks start at <strong>₹49</strong> (PREMIUM ₹49, OCEAN ₹99, COCONUT ₹149, TURTLE ₹199, LYCHEE+ ₹249), plus Crate Keys &amp; Shards. Pay via <strong>UPI/FamPay QR</strong> or <strong>Credit/Debit Card</strong> at <a href="https://store.lycheemc.fun" target="_blank" rel="noopener">store.lycheemc.fun</a>!`;
+        return `Ranks start at <strong>₹49</strong> (PREMIUM ₹49, OCEAN ₹99, COCONUT ₹149, TURTLE ₹199, GLOWCRYSTAL+ ₹249), plus Crate Keys &amp; Shards. Pay via <strong>UPI/FamPay QR</strong> or <strong>Credit/Debit Card</strong> at <a href="https://store.glowcrystal.fun" target="_blank" rel="noopener">store.glowcrystal.fun</a>!`;
       }
       if (/online|player|status|discord|member/.test(t)) {
-        return `Right now there are <strong>${formatInt(live.mc.playersOnline)}</strong> players online on <strong>play.lycheemc.fun</strong> and <strong>${formatInt(live.discord.online)}</strong> active in Discord (${formatInt(live.discord.total)} members).`;
+        return `Right now there are <strong>${formatInt(live.mc.playersOnline)}</strong> players online on <strong>play.glowcrystal.fun</strong> and <strong>${formatInt(live.discord.online)}</strong> active in Discord (${formatInt(live.discord.total)} members).`;
       }
       if (/vote|reward|voter/.test(t)) {
-        return `Vote daily on all 5 sites at <a href="/vote">lycheemc.fun/vote</a> to earn Vote Keys, Coins, XP Boosts &amp; climb the Top Voters board!`;
+        return `Vote daily on all 5 sites at <a href="/vote">glowcrystal.fun/vote</a> to earn Vote Keys, Coins, XP Boosts &amp; climb the Top Voters board!`;
       }
       if (/rule|grief|hack|xray|ban|trap/.test(t)) {
-        return `Hacked clients, x-ray, dupes, and exploits are strictly banned. Griefing and TP trapping are allowed in survival! See full rules at <a href="/rules">lycheemc.fun/rules</a>.`;
+        return `Hacked clients, x-ray, dupes, and exploits are strictly banned. Griefing and TP trapping are allowed in survival! See full rules at <a href="/rules">glowcrystal.fun/rules</a>.`;
       }
       if (/client|launcher|download|fps|sodium/.test(t)) {
-        return `Download <strong>Lychee Client</strong> (auto Java + Sodium FPS + play.lycheemc.fun pre-pinned) at <a href="https://client.lycheemc.fun" target="_blank" rel="noopener">client.lycheemc.fun</a>!`;
+        return `Download <strong>GlowCrystal Client</strong> (auto Java + Sodium FPS + play.glowcrystal.fun pre-pinned) at <a href="https://client.glowcrystal.fun" target="_blank" rel="noopener">client.glowcrystal.fun</a>!`;
       }
       if (/support|help|ticket|staff|bug|refund/.test(t)) {
-        return `Need staff help or billing support? Open a ticket on our <a href="${CFG.discord.url}" target="_blank" rel="noopener">Discord</a> or visit <a href="/support">lycheemc.fun/support</a>.`;
+        return `Need staff help or billing support? Open a ticket on our <a href="${CFG.discord.url}" target="_blank" rel="noopener">Discord</a> or visit <a href="/support">glowcrystal.fun/support</a>.`;
       }
-      return `I can help with <strong>IP &amp; Port (19132)</strong>, <strong>CHRISTMAS25 (25% off)</strong>, <strong>Store &amp; Cards/UPI</strong>, <strong>Voting</strong>, <strong>Rules</strong>, and <strong>Lychee Client</strong>. Try asking about one of those!`;
+      return `I can help with <strong>IP &amp; Port (19132)</strong>, <strong>CHRISTMAS25 (25% off)</strong>, <strong>Store &amp; Cards/UPI</strong>, <strong>Voting</strong>, <strong>Rules</strong>, and <strong>GlowCrystal Client</strong>. Try asking about one of those!`;
     };
 
     const sendQ = (text) => {
       const q = String(text || '').trim();
       if (!q) return;
       const uDiv = document.createElement('div');
-      uDiv.className = 'lychee-ai-msg user';
+      uDiv.className = 'glowcrystal-ai-msg user';
       uDiv.textContent = q;
       msgs.appendChild(uDiv);
       const bDiv = document.createElement('div');
-      bDiv.className = 'lychee-ai-msg bot';
+      bDiv.className = 'glowcrystal-ai-msg bot';
       bDiv.innerHTML = replyFor(q);
       msgs.appendChild(bDiv);
       msgs.scrollTop = msgs.scrollHeight;
     };
 
-    document.getElementById('lycheeAiFab')?.addEventListener('click', () => toggle());
-    document.getElementById('lycheeAiClose')?.addEventListener('click', () => toggle(false));
+    document.getElementById('glowcrystalAiFab')?.addEventListener('click', () => toggle());
+    document.getElementById('glowcrystalAiClose')?.addEventListener('click', () => toggle(false));
     root.querySelectorAll('[data-ai-q]').forEach(btn => {
       btn.addEventListener('click', () => sendQ(btn.getAttribute('data-ai-q')));
     });
-    document.getElementById('lycheeAiForm')?.addEventListener('submit', e => {
+    document.getElementById('glowcrystalAiForm')?.addEventListener('submit', e => {
       e.preventDefault();
       sendQ(input.value);
       input.value = '';
@@ -638,12 +638,12 @@
 
   injectChrome();
   initChristmasMainEffects();
-  initLycheeAiAssistant();
+  initGlowCrystalAiAssistant();
   updateChromeCounts();
   pollLiveStatus();
   setInterval(pollLiveStatus, CFG.refreshIntervalMs);
 
-  window.LYCHEEMC_SHARED = {
+  window.GLOWCRYSTAL_SHARED = {
     live,
     esc,
     formatInt,

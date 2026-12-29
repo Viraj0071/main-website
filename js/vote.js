@@ -1,10 +1,10 @@
 /* ============================================================================
-   LYCHEEMC VOTE & TOP VOTERS SCRIPT (vote.html only)
+   GLOWCRYSTAL VOTE & TOP VOTERS SCRIPT (vote.html only)
    ============================================================================ */
 (function () {
-  const CFG = window.LYCHEEMC_CONFIG;
-  const SHARED = window.LYCHEEMC_SHARED;
-  const STATS = window.LYCHEEMC_STATS;
+  const CFG = window.GLOWCRYSTAL_CONFIG;
+  const SHARED = window.GLOWCRYSTAL_SHARED;
+  const STATS = window.GLOWCRYSTAL_STATS;
 
   function renderVoteView() {
     const voterIgnInput = document.getElementById('voterIgnInput');
@@ -27,7 +27,7 @@
                     <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted);">${SHARED.esc(v.server_rank)}</div>
                   </div>
                 </div>
-                <div style="font-weight:900; color:var(--lychee-berry); white-space:nowrap;">${SHARED.formatInt(v.votes_total)} votes</div>
+                <div style="font-weight:900; color:var(--glowcrystal-berry); white-space:nowrap;">${SHARED.formatInt(v.votes_total)} votes</div>
               </a>`)
             .join('')
         : `<div class="neo-card" style="padding:20px; text-align:center; background:var(--surface-blush);">
@@ -52,7 +52,7 @@
                 </div>
                 <h3 style="font-size:19px; font-weight:900; margin-top:10px;">${SHARED.esc(site.siteName)}</h3>
                 <p style="font-size:13px; color:var(--ink-soft); font-weight:600; margin-top:4px;">${SHARED.esc(site.desc)}</p>
-                <div style="margin-top:10px; font-size:12px; font-weight:800; color:var(--lychee-berry);">${SHARED.esc(site.reward)}</div>
+                <div style="margin-top:10px; font-size:12px; font-weight:800; color:var(--glowcrystal-berry);">${SHARED.esc(site.reward)}</div>
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
                 <span style="font-size:12px; font-weight:800; color:${voted ? '#15803D' : 'var(--ink-muted)'};">

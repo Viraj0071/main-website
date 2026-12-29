@@ -1,6 +1,6 @@
 /* ============================================================================
-   LYCHEEMC NETWORK • LIGHT & FUN NEO-POP ARCADE DESIGN SYSTEM
-   Color-matched to the LM 1.21+ Cherry Blossom & Lychee Berry Emblem
+   GLOWCRYSTAL NETWORK • LIGHT & FUN NEO-POP ARCADE DESIGN SYSTEM
+   Color-matched to the LM 1.21+ Cherry Blossom & GlowCrystal Berry Emblem
    ============================================================================ */
 
 :root {
@@ -23,11 +23,11 @@
   --border: var(--border-w) solid rgba(255, 255, 255, 0.16);
 
   /* Brand & Christmas Accents */
-  --lychee-red: #D92638;
-  --lychee-red-hover: #B91C2C;
-  --lychee-pink: #22C55E;
-  --lychee-pink-light: #166534;
-  --lychee-berry: #4ADE80;
+  --glowcrystal-red: #D92638;
+  --glowcrystal-red-hover: #B91C2C;
+  --glowcrystal-pink: #22C55E;
+  --glowcrystal-pink-light: #166534;
+  --glowcrystal-berry: #4ADE80;
 
   --candy-mint: #86EFAC;
   --candy-mint-deep: #16A34A;
@@ -41,7 +41,7 @@
   --shadow-sm: 3px 3px 0 #040907;
   --shadow-md: 5px 5px 0 #040907;
   --shadow-lg: 8px 8px 0 #040907;
-  --shadow-red: 5px 5px 0 var(--lychee-red);
+  --shadow-red: 5px 5px 0 var(--glowcrystal-red);
 
   /* Typography */
   --font-sans: 'Lexend', system-ui, -apple-system, sans-serif;
@@ -156,10 +156,10 @@ img {
 }
 
 .neo-btn-red {
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
 }
-.neo-btn-red:hover:not(:disabled) { background: var(--lychee-red-hover); }
+.neo-btn-red:hover:not(:disabled) { background: var(--glowcrystal-red-hover); }
 
 .neo-btn-mint {
   background: var(--candy-mint);
@@ -177,7 +177,7 @@ img {
 }
 
 .neo-btn-plum {
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
 }
 
@@ -196,14 +196,14 @@ img {
 }
 
 .pill-plum { background: var(--ink); color: #FFFFFF; }
-.pill-pink { background: var(--lychee-pink-light); color: var(--ink); }
+.pill-pink { background: var(--glowcrystal-pink-light); color: var(--ink); }
 .pill-yellow { background: var(--candy-yellow); color: var(--ink); }
 .pill-mint { background: var(--candy-mint); color: var(--ink); }
 .pill-cyan { background: var(--candy-cyan); color: var(--ink); }
-.pill-red { background: var(--lychee-red); color: #FFFFFF; }
+.pill-red { background: var(--glowcrystal-red); color: #FFFFFF; }
 
 .dot-pattern-red {
-  background-color: var(--lychee-red);
+  background-color: var(--glowcrystal-red);
   background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
   background-size: 16px 16px;
 }
@@ -225,7 +225,7 @@ img {
   -webkit-text-stroke: 5px var(--ink);
   text-shadow:
     0 4px 0 var(--ink),
-    4px 5px 0 var(--lychee-red);
+    4px 5px 0 var(--glowcrystal-red);
 }
 
 .arcade-title-dark {
@@ -280,7 +280,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 10px 16px;
@@ -492,7 +492,7 @@ img {
   box-shadow: var(--shadow-md);
 }
 .nav-overlay-item.active {
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
 }
 .nav-overlay-item.store-highlight {
@@ -585,7 +585,7 @@ main#appRoot {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
   border-radius: var(--r-full);
   padding: 4px 11px;
@@ -645,7 +645,7 @@ main#appRoot {
 }
 
 .hero-headline .accent-word {
-  color: var(--lychee-red);
+  color: var(--glowcrystal-red);
   paint-order: stroke fill;
   -webkit-text-stroke: 4px var(--ink);
   text-shadow: 3px 3px 0 #FFFFFF, 5px 5px 0 var(--ink);
@@ -787,7 +787,7 @@ main#appRoot {
   height: 50px;
   flex-shrink: 0;
   border-radius: var(--r-md);
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
   border: var(--border);
   box-shadow: var(--shadow-sm);
@@ -886,7 +886,7 @@ main#appRoot {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
   border: var(--border);
   border-radius: var(--r-full);
@@ -1036,7 +1036,7 @@ main#appRoot {
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
 .gallery-dot.active {
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   transform: scale(1.25);
 }
 
@@ -1358,7 +1358,7 @@ main#appRoot {
   box-shadow: 2px 2px 0 var(--ink);
 }
 .neo-input:focus {
-  border-color: var(--lychee-red);
+  border-color: var(--glowcrystal-red);
 }
 
 .network-stats-panel {
@@ -1429,7 +1429,7 @@ main#appRoot {
   width: 10px;
   border-radius: 4px 4px 0 0;
   border: 1.5px solid var(--ink);
-  background: var(--lychee-pink);
+  background: var(--glowcrystal-pink);
 }
 
 /* Top 3 Podium */
@@ -1502,7 +1502,7 @@ main#appRoot {
   box-shadow: 2px 2px 0 var(--ink);
 }
 .lb-tab.active {
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
 }
 
@@ -2108,7 +2108,7 @@ main#appRoot {
 }
 
 .vs-badge {
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
   border: var(--border);
   border-radius: 50%;
@@ -2172,7 +2172,7 @@ main#appRoot {
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--lychee-berry);
+  color: var(--glowcrystal-berry);
   margin-bottom: 12px;
 }
 
@@ -2189,7 +2189,7 @@ main#appRoot {
   color: var(--ink);
 }
 .footer-links a:hover {
-  color: var(--lychee-red);
+  color: var(--glowcrystal-red);
   text-decoration: underline;
 }
 
@@ -2264,7 +2264,7 @@ main#appRoot {
   z-index: 1;
 }
 
-body > *:not(.xmas-snow-canvas):not(.nav-overlay):not(.modal-backdrop):not(.toast-pill):not(.lychee-ai-root) {
+body > *:not(.xmas-snow-canvas):not(.nav-overlay):not(.modal-backdrop):not(.toast-pill):not(.glowcrystal-ai-root) {
   position: relative;
   z-index: 2;
 }
@@ -2453,7 +2453,7 @@ html[data-theme="dark"] .toast-pill {
 }
 
 /* ============================================================================
-   LYCHEE CLIENT PROMO SPOTLIGHT & STRIP (DARK CHRISTMAS OPTIMIZED)
+   GLOWCRYSTAL CLIENT PROMO SPOTLIGHT & STRIP (DARK CHRISTMAS OPTIMIZED)
    ============================================================================ */
 .hero-client-strip {
   margin: 18px auto 0;
@@ -2477,7 +2477,7 @@ html[data-theme="dark"] .toast-pill {
 }
 
 .client-strip-badge {
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   color: #FFFFFF;
   font-size: 11px;
   font-weight: 900;
@@ -2667,7 +2667,7 @@ html[data-theme="dark"] .toast-pill {
 }
 
 .client-prof-btn.active {
-  background: var(--lychee-red);
+  background: var(--glowcrystal-red);
   border-color: #FF7591;
   color: #FFFFFF;
 }
@@ -2680,9 +2680,9 @@ html[data-theme="dark"] .toast-pill {
 }
 
 /* ============================================================================
-   LYCHEEAI FLOATING ASSISTANT WIDGET
+   GLOWCRYSTALAI FLOATING ASSISTANT WIDGET
    ============================================================================ */
-.lychee-ai-root {
+.glowcrystal-ai-root {
   position: fixed !important;
   right: 20px;
   bottom: 20px;
@@ -2699,7 +2699,7 @@ html[data-theme="dark"] .toast-pill {
   color: var(--ink) !important;
 }
 
-.lychee-ai-fab {
+.glowcrystal-ai-fab {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2716,11 +2716,11 @@ html[data-theme="dark"] .toast-pill {
   transition: transform 0.15s ease;
 }
 
-.lychee-ai-fab:hover {
+.glowcrystal-ai-fab:hover {
   transform: translate(-2px, -2px);
 }
 
-.lychee-ai-panel {
+.glowcrystal-ai-panel {
   display: none;
   width: min(350px, calc(100vw - 28px));
   background: #14211d;
@@ -2731,11 +2731,11 @@ html[data-theme="dark"] .toast-pill {
   flex-direction: column;
 }
 
-.lychee-ai-panel.open {
+.glowcrystal-ai-panel.open {
   display: flex;
 }
 
-.lychee-ai-head {
+.glowcrystal-ai-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2745,7 +2745,7 @@ html[data-theme="dark"] .toast-pill {
   border-bottom: var(--border);
 }
 
-.lychee-ai-avatar {
+.glowcrystal-ai-avatar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -2755,7 +2755,7 @@ html[data-theme="dark"] .toast-pill {
   font-size: 16px;
 }
 
-.lychee-ai-close {
+.glowcrystal-ai-close {
   background: none;
   border: none;
   color: #FFFFFF;
@@ -2764,7 +2764,7 @@ html[data-theme="dark"] .toast-pill {
   cursor: pointer;
 }
 
-.lychee-ai-msgs {
+.glowcrystal-ai-msgs {
   padding: 12px;
   max-height: 250px;
   overflow-y: auto;
@@ -2773,7 +2773,7 @@ html[data-theme="dark"] .toast-pill {
   gap: 8px;
 }
 
-.lychee-ai-msg {
+.glowcrystal-ai-msg {
   padding: 9px 12px;
   border-radius: 12px;
   font-size: 12.8px;
@@ -2781,34 +2781,34 @@ html[data-theme="dark"] .toast-pill {
   max-width: 90%;
 }
 
-.lychee-ai-msg.bot {
+.glowcrystal-ai-msg.bot {
   align-self: flex-start;
   background: #1c2e28;
   color: #f1faf6;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.lychee-ai-msg.bot a {
+.glowcrystal-ai-msg.bot a {
   color: #facc15;
   text-decoration: underline;
   font-weight: 800;
 }
 
-.lychee-ai-msg.user {
+.glowcrystal-ai-msg.user {
   align-self: flex-end;
   background: #D92638;
   color: #FFFFFF;
   font-weight: 700;
 }
 
-.lychee-ai-chips {
+.glowcrystal-ai-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   padding: 0 12px 10px;
 }
 
-.lychee-ai-chip {
+.glowcrystal-ai-chip {
   background: #0c1412;
   color: #c7ddd4;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -2819,12 +2819,12 @@ html[data-theme="dark"] .toast-pill {
   cursor: pointer;
 }
 
-.lychee-ai-chip:hover {
+.glowcrystal-ai-chip:hover {
   background: #facc15;
   color: #0f291e;
 }
 
-.lychee-ai-form {
+.glowcrystal-ai-form {
   display: flex;
   gap: 8px;
   padding: 10px 12px;
@@ -2832,7 +2832,7 @@ html[data-theme="dark"] .toast-pill {
   background: #0f1a17;
 }
 
-.lychee-ai-form input {
+.glowcrystal-ai-form input {
   flex: 1;
   min-width: 0;
   padding: 8px 11px;
@@ -2841,7 +2841,7 @@ html[data-theme="dark"] .toast-pill {
   font-size: 12.5px;
 }
 
-.lychee-ai-form button {
+.glowcrystal-ai-form button {
   padding: 8px 14px;
   border-radius: 10px;
   border: none;

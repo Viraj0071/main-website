@@ -1,15 +1,15 @@
 /* ============================================================================
-   LYCHEEMC PLAYER ROSTER, STATS & VOTE TRACKER MODULE
+   GLOWCRYSTAL PLAYER ROSTER, STATS & VOTE TRACKER MODULE
    Loaded ONLY by pages that need leaderboard/profile/vote data.
    ============================================================================ */
 (function () {
-  const CFG = window.LYCHEEMC_CONFIG;
-  const SHARED = window.LYCHEEMC_SHARED;
+  const CFG = window.GLOWCRYSTAL_CONFIG;
+  const SHARED = window.GLOWCRYSTAL_SHARED;
 
   const STORAGE_KEYS = {
-    voterIgn: 'lycheemc_voter_ign',
-    voteCooldowns: 'lycheemc_vote_cooldowns_v1',
-    localVotes: 'lycheemc_local_vote_counts_v1'
+    voterIgn: 'glowcrystal_voter_ign',
+    voteCooldowns: 'glowcrystal_vote_cooldowns_v1',
+    localVotes: 'glowcrystal_local_vote_counts_v1'
   };
 
   const SVG_FALLBACK_HELM =
@@ -250,7 +250,7 @@
   rebuildPlayersList();
   SHARED.onStatusUpdate(() => rebuildPlayersList());
 
-  window.LYCHEEMC_STATS = {
+  window.GLOWCRYSTAL_STATS = {
     statsState,
     hasStat,
     fetchRemoteLeaderboard,

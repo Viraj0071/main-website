@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Server Rules &bull; LycheeMC Network</title>
+  <title>Server Rules &bull; GlowCrystal Network</title>
   <link rel="icon" type="image/png" href="assets/branding/logo-badge.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=xmas8">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div id="siteHeaderMount"></div>
@@ -22,7 +22,7 @@
         <div class="rules-hero-inner">
           <div class="pill-badge pill-plum">SERVER CONSTITUTION</div>
           <h1 class="arcade-title" style="font-size:clamp(34px, 6vw, 58px); margin-top:14px;">PLAY FAIR STAY LEGEND</h1>
-          <p style="font-size:14px; font-weight:900; letter-spacing:.14em; color:var(--lychee-berry); text-transform:uppercase; margin-top:10px;">
+          <p style="font-size:14px; font-weight:900; letter-spacing:.14em; color:var(--glowcrystal-berry); text-transform:uppercase; margin-top:10px;">
             GRIEFING &amp; TP TRAPPING ARE ALLOWED &bull; HACKING OR EXPLOITS MEAN THE BAN-HAMMER.
           </p>
         </div>
@@ -31,8 +31,8 @@
       <div class="rules-enforcement-banner dot-pattern-red">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2.5 2.5 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2.5 2.5 0 0 1-4 0z"/></svg>
         <div>
-          <div style="font-weight:900; font-size:16px; text-transform:uppercase;">By playing on LycheeMC, you agree to these rules.</div>
-          <div style="font-size:12px; font-weight:800; letter-spacing:.12em; opacity:.9;">ENFORCED BY THE LYCHEEMC STAFF TEAM</div>
+          <div style="font-weight:900; font-size:16px; text-transform:uppercase;">By playing on GlowCrystal, you agree to these rules.</div>
+          <div style="font-size:12px; font-weight:800; letter-spacing:.12em; opacity:.9;">ENFORCED BY THE GLOWCRYSTAL STAFF TEAM</div>
         </div>
       </div>
 
@@ -43,12 +43,12 @@
   <div id="playModalMount"></div>
   <div id="siteFooterMount"></div>
 
-  <script src="js/config.js?v=xmas2"></script>
-  <script src="js/shared.js?v=xmas6"></script>
+  <script src="js/config.js"></script>
+  <script src="js/shared.js"></script>
   <script>
     (function () {
-      const CFG = window.LYCHEEMC_CONFIG;
-      const SHARED = window.LYCHEEMC_SHARED;
+      const CFG = window.GLOWCRYSTAL_CONFIG;
+      const SHARED = window.GLOWCRYSTAL_SHARED;
       const grid = document.getElementById('rulesGridMount');
       if (grid && CFG && SHARED) {
         grid.innerHTML = CFG.rules.map(r => `
