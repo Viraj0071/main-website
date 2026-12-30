@@ -5,31 +5,31 @@
 
 :root {
   /* Christmas Dark Neo-Pop Surfaces (Default & Only Theme) */
-  --bg-cream: #0c1412;
-  --bg-dot: #1a2e27;
-  --surface-white: #14211d;
-  --surface-blush: #29161b;
-  --surface-blush-soft: #1a2924;
-  --surface-mint: #122b20;
-  --surface-lemon: #292312;
-  --surface-sky: #12242e;
-  --surface-lavender: #211a2e;
+  --bg-cream: #0B0718;
+  --bg-dot: #261C47;
+  --surface-white: #140E29;
+  --surface-blush: #22143E;
+  --surface-blush-soft: #1B1336;
+  --surface-mint: #161436;
+  --surface-lemon: #261B42;
+  --surface-sky: #131636;
+  --surface-lavender: #1E1538;
 
   /* Ink & Borders */
-  --ink: #f1faf6;
-  --ink-soft: #c7ddd4;
-  --ink-muted: #8fb2a4;
+  --ink: #F5F3FF;
+  --ink-soft: #DDD6FE;
+  --ink-muted: #A78BFA;
   --border-w: 3px;
-  --border: var(--border-w) solid rgba(255, 255, 255, 0.16);
+  --border: var(--border-w) solid rgba(196, 181, 253, 0.22);
 
   /* Brand & Christmas Accents */
-  --glowcrystal-red: #D92638;
-  --glowcrystal-red-hover: #B91C2C;
-  --glowcrystal-pink: #22C55E;
-  --glowcrystal-pink-light: #166534;
-  --glowcrystal-berry: #4ADE80;
+  --glowcrystal-red: #8B5CF6;
+  --glowcrystal-red-hover: #7C3AED;
+  --glowcrystal-pink: #818CF8;
+  --glowcrystal-pink-light: #4C1D95;
+  --glowcrystal-berry: #C4B5FD;
 
-  --candy-mint: #86EFAC;
+  --candy-mint: #C4B5FD;
   --candy-mint-deep: #16A34A;
   --candy-yellow: #FACC15;
   --candy-orange: #FB923C;
@@ -38,9 +38,9 @@
   --candy-purple: #A7F3D0;
 
   /* Neo Shadows */
-  --shadow-sm: 3px 3px 0 #040907;
-  --shadow-md: 5px 5px 0 #040907;
-  --shadow-lg: 8px 8px 0 #040907;
+  --shadow-sm: 3px 3px 0 #05030B;
+  --shadow-md: 5px 5px 0 #05030B;
+  --shadow-lg: 8px 8px 0 #05030B;
   --shadow-red: 5px 5px 0 var(--glowcrystal-red);
 
   /* Typography */
@@ -163,12 +163,12 @@ img {
 
 .neo-btn-mint {
   background: var(--candy-mint);
-  color: #0F291E;
+  color: #131130;
 }
 
 .neo-btn-yellow {
   background: var(--candy-yellow);
-  color: #0F291E;
+  color: #131130;
 }
 
 .neo-btn-white {
@@ -248,7 +248,7 @@ img {
   flex-shrink: 0;
   animation: pulseDot 1.8s infinite;
 }
-.pulse-dot.green { background: #22C55E; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+.pulse-dot.green { background: #818CF8; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
 .pulse-dot.red { background: #FF2E5B; box-shadow: 0 0 0 0 rgba(255, 46, 91, 0.6); }
 
 @keyframes pulseDot {
@@ -798,7 +798,7 @@ main#appRoot {
 }
 
 .copy-square-btn.copied {
-  background: #22C55E;
+  background: #818CF8;
 }
 
 .play-action-card {
@@ -1362,7 +1362,7 @@ main#appRoot {
 }
 
 .network-stats-panel {
-  background: linear-gradient(135deg, #29141a 0%, #16241f 55%, #12242e 100%);
+  background: linear-gradient(135deg, #231342 0%, #16241f 55%, #131636 100%);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 26px;
@@ -1993,7 +1993,7 @@ main#appRoot {
    LEGAL PAGES (/terms & /privacy)
    ============================================================================ */
 .legal-hero {
-  background: linear-gradient(135deg, #29141a 0%, #12242e 100%);
+  background: linear-gradient(135deg, #231342 0%, #131636 100%);
   border: var(--border);
   border-radius: var(--r-xl);
   padding: 32px;
@@ -2144,7 +2144,7 @@ main#appRoot {
 }
 
 .compare-win {
-  color: #15803D;
+  color: #6366F1;
 }
 
 /* ============================================================================
@@ -2287,7 +2287,7 @@ body > *:not(.xmas-snow-canvas):not(.nav-overlay):not(.modal-backdrop):not(.toas
 
 .xmas-main-bulb.red { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
 .xmas-main-bulb.gold { background: #facc15; box-shadow: 0 0 10px #facc15; }
-.xmas-main-bulb.green { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+.xmas-main-bulb.green { background: #818CF8; box-shadow: 0 0 10px #818CF8; }
 .xmas-main-bulb.cyan { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
 
 @keyframes xmasMainTwinkle {
@@ -2349,21 +2349,21 @@ body > *:not(.xmas-snow-canvas):not(.nav-overlay):not(.modal-backdrop):not(.toas
 /* Dark Theme Palette */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg-cream: #0c1412;
-  --bg-dot: #1a2e27;
-  --surface-white: #14211d;
-  --surface-blush: #29161b;
-  --surface-blush-soft: #1a2924;
-  --surface-mint: #122b20;
-  --surface-lemon: #292312;
-  --surface-sky: #12242e;
-  --surface-lavender: #211a2e;
-  --ink: #f1faf6;
-  --ink-soft: #c7ddd4;
-  --ink-muted: #8fb2a4;
-  --shadow-sm: 3px 3px 0 #040907;
-  --shadow-md: 5px 5px 0 #040907;
-  --shadow-lg: 8px 8px 0 #040907;
+  --bg-cream: #0B0718;
+  --bg-dot: #261C47;
+  --surface-white: #140E29;
+  --surface-blush: #22143E;
+  --surface-blush-soft: #1B1336;
+  --surface-mint: #161436;
+  --surface-lemon: #261B42;
+  --surface-sky: #131636;
+  --surface-lavender: #1E1538;
+  --ink: #F5F3FF;
+  --ink-soft: #DDD6FE;
+  --ink-muted: #A78BFA;
+  --shadow-sm: 3px 3px 0 #05030B;
+  --shadow-md: 5px 5px 0 #05030B;
+  --shadow-lg: 8px 8px 0 #05030B;
 }
 
 html[data-theme="dark"] .nav-bar-full,
@@ -2396,26 +2396,26 @@ html[data-theme="dark"] .discord-community-card > div {
 }
 
 html[data-theme="dark"] .trailer-soon-card {
-  background: linear-gradient(135deg, #2b1218 0%, #162620 52%, #0f291e 100%) !important;
+  background: linear-gradient(135deg, #251447 0%, #171233 52%, #131130 100%) !important;
 }
 
 html[data-theme="dark"] .discord-community-card {
-  background: linear-gradient(135deg, #29141a 0%, #172621 55%, #12242e 100%) !important;
+  background: linear-gradient(135deg, #231342 0%, #161233 55%, #131636 100%) !important;
 }
 
 html[data-theme="dark"] .bento-icon-box,
 html[data-theme="dark"] .feature-icon-box {
-  color: #0F291E !important;
+  color: #131130 !important;
 }
 
 html[data-theme="dark"] .nav-link.active {
-  background: #22c55e !important;
-  color: #0f291e !important;
-  border-color: #86efac !important;
+  background: #818CF8 !important;
+  color: #131130 !important;
+  border-color: #C4B5FD !important;
 }
 
 .nav-store-btn {
-  background: #D92638 !important;
+  background: #8B5CF6 !important;
   color: #FFFFFF !important;
 }
 
@@ -2436,20 +2436,20 @@ html[data-theme="dark"] .nav-overlay {
 
 html[data-theme="dark"] .nav-overlay-item {
   background: #172722;
-  color: #f1faf6;
+  color: #F5F3FF;
 }
 
 html[data-theme="dark"] .pill-badge,
 html[data-theme="dark"] .port-chip,
 html[data-theme="dark"] .avatar-more-pill {
   background: #1d302a;
-  color: #f1faf6;
+  color: #F5F3FF;
 }
 
 html[data-theme="dark"] .toast-pill {
   background: #facc15;
-  color: #0f291e;
-  border-color: #0f291e;
+  color: #131130;
+  border-color: #131130;
 }
 
 /* ============================================================================
@@ -2538,7 +2538,7 @@ html[data-theme="dark"] .toast-pill {
   background: #1c2e28;
   font-size: 12.5px;
   font-weight: 800;
-  color: #f1faf6;
+  color: #F5F3FF;
   cursor: pointer;
   transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
 }
@@ -2550,8 +2550,8 @@ html[data-theme="dark"] .toast-pill {
 
 .client-tab-btn.active {
   background: var(--candy-yellow);
-  color: #0f291e;
-  border-color: #0f291e;
+  color: #131130;
+  border-color: #131130;
   box-shadow: var(--shadow-sm);
 }
 
@@ -2706,7 +2706,7 @@ html[data-theme="dark"] .toast-pill {
   padding: 11px 18px;
   border-radius: var(--r-full);
   border: var(--border);
-  background: linear-gradient(135deg, #D92638, #15803D);
+  background: linear-gradient(135deg, #8B5CF6, #6366F1);
   color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 13.5px;
@@ -2723,7 +2723,7 @@ html[data-theme="dark"] .toast-pill {
 .glowcrystal-ai-panel {
   display: none;
   width: min(350px, calc(100vw - 28px));
-  background: #14211d;
+  background: #140E29;
   border: var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-lg);
@@ -2784,7 +2784,7 @@ html[data-theme="dark"] .toast-pill {
 .glowcrystal-ai-msg.bot {
   align-self: flex-start;
   background: #1c2e28;
-  color: #f1faf6;
+  color: #F5F3FF;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -2796,7 +2796,7 @@ html[data-theme="dark"] .toast-pill {
 
 .glowcrystal-ai-msg.user {
   align-self: flex-end;
-  background: #D92638;
+  background: #8B5CF6;
   color: #FFFFFF;
   font-weight: 700;
 }
@@ -2809,9 +2809,9 @@ html[data-theme="dark"] .toast-pill {
 }
 
 .glowcrystal-ai-chip {
-  background: #0c1412;
-  color: #c7ddd4;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0B0718;
+  color: #DDD6FE;
+  border: 1px solid rgba(196, 181, 253, 0.22);
   border-radius: var(--r-full);
   padding: 4px 10px;
   font-size: 11px;
@@ -2821,7 +2821,7 @@ html[data-theme="dark"] .toast-pill {
 
 .glowcrystal-ai-chip:hover {
   background: #facc15;
-  color: #0f291e;
+  color: #131130;
 }
 
 .glowcrystal-ai-form {
@@ -2846,7 +2846,7 @@ html[data-theme="dark"] .toast-pill {
   border-radius: 10px;
   border: none;
   background: #facc15;
-  color: #0f291e;
+  color: #131130;
   font-weight: 900;
   font-size: 12.5px;
   cursor: pointer;
@@ -2854,5 +2854,5 @@ html[data-theme="dark"] .toast-pill {
 
 
 /* Ensure inputs & vote cards stay dark-themed */
-input, select, textarea { background: #0c1412 !important; color: var(--ink) !important; }
+input, select, textarea { background: #0B0718 !important; color: var(--ink) !important; }
 .vote-site-card, .top-voters-card, .voter-row, .lb-toolbar, .lb-table-card, .support-form-card, .legal-card { background: var(--surface-white) !important; color: var(--ink) !important; }
